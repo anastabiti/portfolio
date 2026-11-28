@@ -20,6 +20,7 @@ interface Props {
 }
 
 const { brief, prev, next } = Astro.props;
+const hasCode = Boolean(brief.code?.length || brief.codeNote);
 ---
 
 <Base title={`${brief.title} · ${profile.name}`} description={brief.lead}>
@@ -50,17 +51,17 @@ const { brief, prev, next } = Astro.props;
         </div>
         <div class="brief__main">
           {brief.overview.map((paragraph) => <p class="brief__text">{paragraph}</p>)}
-          <p class="brief__small">The team’s stack</p>
+          <p class="brief__small">{brief.solo ? 'Stack' : 'The team’s stack'}</p>
           <ul class="chips">
-            {brief.teamStack.map((item) => <li class="chip">{item}</li>)}
+            {brief.stack.map((item) => <li class="chip">{item}</li>)}
           </ul>
         </div>
       </section>
 
       <section class="brief__section" aria-labelledby="part-title">
         <div class="brief__side" data-reveal>
-          <h2 id="part-title">My part</h2>
-          <p class="brief__note">{brief.contribution}</p>
+          <h2 id="part-title">{brief.solo ? 'What I built' : 'My part'}</h2>
+          {brief.contribution && <p class="brief__note">{brief.contribution}</p>}
         </div>
         <div class="brief__main parts">
           {
@@ -99,29 +100,39 @@ const { brief, prev, next } = Astro.props;
         )
       }
 
-      <section class="brief__section" aria-labelledby="stack-title" data-reveal>
-        <div class="brief__side">
-          <h2 id="stack-title">What I used</h2>
-        </div>
-        <div class="brief__main">
-          <ul class="chips">
-            {brief.myStack.map((item) => <li class="chip">{item}</li>)}
-          </ul>
-          {
-            brief.repo ? (
-              <a class="btn btn--ghost brief__code" href={brief.repo} target="_blank" rel="noopener">
-                <Icon name="github" /> View the code
-              </a>
-            ) : (
-              brief.codeNote && (
-                <p class="brief__private">
-                  <Icon name="lock" size={16} /> {brief.codeNote}
-                </p>
-              )
-            )
-          }
-        </div>
-      </section>
+      {
+        (brief.myStack || hasCode) && (
+          <section class="brief__section" aria-labelledby="stack-title" data-reveal>
+            <div class="brief__side">
+              <h2 id="stack-title">{brief.myStack ? 'What I used' : 'Code'}</h2>
+            </div>
+            <div class="brief__main">
+              {brief.myStack && (
+                <ul class="chips brief__used">
+                  {brief.myStack.map((item) => (
+                    <li class="chip">{item}</li>
+                  ))}
+                </ul>
+              )}
+              {brief.code?.length ? (
+                <div class="brief__links">
+                  {brief.code.map((link) => (
+                    <a class="btn btn--ghost" href={link.href} target="_blank" rel="noopener">
+                      <Icon name="github" /> {link.label}
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                brief.codeNote && (
+                  <p class="brief__private">
+                    <Icon name="lock" size={16} /> {brief.codeNote}
+                  </p>
+                )
+              )}
+            </div>
+          </section>
+        )
+      }
 
       <nav class="pager" aria-label="More projects">
         {
@@ -352,7 +363,14 @@ const { brief, prev, next } = Astro.props;
     font-size: 0.95rem;
   }
 
-  .brief__code {
+  .brief__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .brief__used + .brief__links,
+  .brief__used + .brief__private {
     margin-top: 1.5rem;
   }
 
@@ -360,7 +378,6 @@ const { brief, prev, next } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin-top: 1.5rem;
     font-size: 0.92rem;
     color: var(--text-3);
   }

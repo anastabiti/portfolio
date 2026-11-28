@@ -53,6 +53,7 @@ export const featured: FeaturedProject[] = [
     stack: ['Kubernetes', 'K3s', 'K3d', 'Vagrant', 'Argo CD'],
     hours: 200,
     year: '2025',
+    brief: 'inception-of-things',
     repo: 'https://github.com/anastabiti/inception_of-things',
   },
   {

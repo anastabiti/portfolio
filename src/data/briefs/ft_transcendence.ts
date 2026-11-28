@@ -15,7 +15,7 @@ export const ftTranscendence: ProjectBrief = {
     'ft_transcendence is the final project of the 42 common core: a full-stack web application built as a team, with a lot of freedom in the design as long as the subject’s rules are met.',
     'We built an online Pong platform with live matches and game invites, public, private and password-protected chat channels with admins, bans and mutes, direct messages, friends, profiles with match history and a ranking, login with 42 and two-factor authentication.',
   ],
-  teamStack: ['Next.js', 'React', 'Tailwind CSS', 'NestJS', 'TypeScript', 'Socket.io', 'PostgreSQL', 'TypeORM', 'Docker'],
+  stack: ['Next.js', 'React', 'Tailwind CSS', 'NestJS', 'TypeScript', 'Socket.io', 'PostgreSQL', 'TypeORM', 'Docker'],
 
   contribution:
     'I was the main contributor, with more than 500 commits, and wrote the auth, users, friends and chat modules of the NestJS backend.',

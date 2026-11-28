@@ -15,7 +15,7 @@ export const matcha: ProjectBrief = {
     'matcha is the 42 web project about building a dating site. The subject bans ORMs, validation libraries and ready-made user account managers, so the queries, the validation and the account logic are all written by hand.',
     'The app covers sign-up with email verification, profiles with photos and interests, GPS location, suggestions sorted by distance, common interests and fame rating, likes and matches, blocking and reporting, real-time chat and notifications.',
   ],
-  teamStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Material UI', 'Express', 'Socket.io', 'Neo4j', 'Docker'],
+  stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Material UI', 'Express', 'Socket.io', 'Neo4j', 'Docker'],
 
   contribution:
     'I wrote more than 200 of the 238 commits, full stack for my features, from the Cypher queries to the React screens. My teammate built browsing and the matching logic.',
@@ -103,5 +103,5 @@ export const matcha: ProjectBrief = {
     'Cloudinary',
     'Docker',
   ],
-  repo: 'https://github.com/anastabiti/Matcha-42',
+  code: [{ label: 'View the code', href: 'https://github.com/anastabiti/Matcha-42' }],
 };
