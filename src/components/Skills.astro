@@ -1,0 +1,68 @@
+---
+import SectionHead from './SectionHead.astro';
+import { skills } from '../data/skills';
+---
+
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <SectionHead
+      index="05"
+      label="Skills"
+      id="skills-title"
+      lead="What I use day to day, across backend, web, mobile and infrastructure. Everything listed here is in a project above."
+    >
+      My <span class="serif">toolbox</span>
+    </SectionHead>
+
+    <div class="skills">
+      {
+        skills.map((group, i) => (
+          <div class="skill card" data-reveal style={`--delay: ${(i % 3) * 70}ms`}>
+            <div class="skill__head">
+              <h3>{group.title}</h3>
+              <span>{String(group.items.length).padStart(2, '0')}</span>
+            </div>
+            <ul class="chips">
+              {group.items.map((item) => (
+                <li class="chip">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .skill {
+    padding: 1.5rem;
+  }
+
+  .skill__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .skill__head h3 {
+    font-size: 1.05rem;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+  }
+
+  .skill__head span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-3);
+  }
+</style>

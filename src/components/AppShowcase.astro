@@ -1,0 +1,557 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { App } from '../data/apps';
+
+interface Props {
+  app: App;
+  flip?: boolean;
+}
+
+const { app, flip = false } = Astro.props;
+const landscape = app.orientation === 'landscape';
+const galleryId = `gallery-${app.slug}`;
+
+const positions = landscape ? ['front', 'back'] : ['front', 'left', 'right'];
+const devices = app.screenshots.slice(0, positions.length).map((shot, i) => ({ ...shot, position: positions[i] }));
+
+const deviceImage = landscape
+  ? { widths: [520, 1040], sizes: '(min-width: 1024px) 420px, 76vw' }
+  : { widths: [240, 480], sizes: '(min-width: 1024px) 230px, 42vw' };
+
+const galleryImage = landscape
+  ? { widths: [800, 1600], sizes: 'min(86vw, 1100px)' }
+  : { widths: [405, 810], sizes: '(min-width: 768px) 405px, 75vw' };
+---
+
+<article
+  id={`app-${app.slug}`}
+  class:list={['app', { 'app--flip': flip, 'app--landscape': landscape }]}
+  style={`--app-accent: ${app.accent}`}
+  aria-labelledby={`app-${app.slug}-name`}
+  data-reveal
+>
+  <div class="app__top">
+    <div class="app__info">
+      <div class="app__head">
+        <span class="app__icon">
+          <Image src={app.icon} alt="" width={128} />
+        </span>
+        <div>
+          <h3 class="app__name" id={`app-${app.slug}-name`}>{app.name}</h3>
+          <p class="app__meta">{app.category} · Android</p>
+        </div>
+      </div>
+
+      <p class="app__tagline">{app.tagline}</p>
+      <p class="app__summary">{app.summary}</p>
+
+      <div class="app__actions">
+        <a class="btn btn--primary" href={app.playUrl} target="_blank" rel="noopener">
+          Get it on Google Play <Icon name="arrow-up-right" />
+        </a>
+        <button class="btn btn--ghost" type="button" data-gallery-open={galleryId}>
+          <Icon name="images" />
+          {app.screenshots.length} screenshots
+        </button>
+      </div>
+
+      <dl class="app__facts">
+        {
+          app.facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="app__visual">
+      <button
+        class:list={['stack', { 'stack--landscape': landscape }]}
+        type="button"
+        data-gallery-open={galleryId}
+        aria-label={`Open ${app.name} screenshots`}
+      >
+        {
+          devices.map((shot) => (
+            <span
+              class:list={['device', `device--${shot.position}`]}
+              style={`--ratio: ${shot.src.width} / ${shot.src.height}`}
+            >
+              <Image src={shot.src} alt={shot.alt} widths={deviceImage.widths} sizes={deviceImage.sizes} />
+            </span>
+          ))
+        }
+      </button>
+    </div>
+  </div>
+
+  <div class="app__details">
+    <div class="app__col">
+      <h4>What it does</h4>
+      <ul class="bullets">
+        {app.features.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="app__col">
+      <h4>Under the hood</h4>
+      <ul class="bullets">
+        {app.engineering.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <div class="app__col">
+      <h4>Built with</h4>
+      <ul class="chips">
+        {app.stack.map((item) => <li class="chip">{item}</li>)}
+      </ul>
+    </div>
+  </div>
+
+  <dialog class:list={['gallery', { 'gallery--landscape': landscape }]} id={galleryId} aria-label={`${app.name} screenshots`}>
+    <div class="gallery__head">
+      <p class="gallery__title">
+        <Image src={app.icon} alt="" width={64} />
+        {app.name}
+      </p>
+      <div class="gallery__controls">
+        <button class="icon-btn" type="button" data-gallery-prev aria-label="Previous screenshot">
+          <Icon name="chevron-left" />
+        </button>
+        <button class="icon-btn" type="button" data-gallery-next aria-label="Next screenshot">
+          <Icon name="chevron-right" />
+        </button>
+        <button class="icon-btn" type="button" data-gallery-close aria-label="Close" autofocus>
+          <Icon name="x" />
+        </button>
+      </div>
+    </div>
+    <ul class="gallery__track" data-gallery-track>
+      {
+        app.screenshots.map((shot) => (
+          <li class="gallery__slide">
+            <Image src={shot.src} alt={shot.alt} widths={galleryImage.widths} sizes={galleryImage.sizes} />
+          </li>
+        ))
+      }
+    </ul>
+  </dialog>
+</article>
+
+<style>
+  .app {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--panel);
+  }
+
+  .app__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app__info {
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+  }
+
+  .app__head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .app__icon {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 12px 30px -12px color-mix(in oklab, var(--app-accent) 80%, transparent);
+  }
+
+  .app__icon :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .app__name {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+
+  .app__meta {
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .app__tagline {
+    margin-top: 1.75rem;
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 550;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .app__summary {
+    margin-top: 1rem;
+    max-width: 50ch;
+    font-size: 1.02rem;
+    color: var(--text-2);
+  }
+
+  .app__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.75rem;
+  }
+
+  .app__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .app__facts div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  .app__facts dd {
+    font-size: clamp(1.2rem, 5vw, 1.85rem);
+    white-space: nowrap;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .app__facts dt {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--text-3);
+  }
+
+  /* Screenshots */
+
+  .app__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem 1rem 2.5rem;
+    overflow: hidden;
+  }
+
+  .app__visual::before,
+  .app__visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .app__visual::before {
+    background: radial-gradient(55% 50% at 50% 52%, var(--app-accent), transparent 72%);
+    opacity: var(--glow);
+  }
+
+  .app__visual::after {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-position: center;
+    background-size: 32px 32px;
+    mask-image: radial-gradient(closest-side, #000, transparent);
+    -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  }
+
+  .stack {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    height: clamp(330px, 46vw, 520px);
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    background: none;
+    cursor: zoom-in;
+  }
+
+  .device {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 88%;
+    aspect-ratio: var(--ratio);
+    padding: 6px;
+    border-radius: 30px;
+    background: linear-gradient(150deg, #383b42, #0c0d10 42%);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 30px 60px -24px rgb(0 0 0 / 0.65),
+      0 12px 24px -12px rgb(0 0 0 / 0.45);
+    transition: transform 0.7s var(--ease);
+  }
+
+  .device::after {
+    content: '';
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+    background: #050506;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+
+  .device :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 24px;
+  }
+
+  .device--front {
+    z-index: 3;
+    transform: translate(-50%, -50%);
+  }
+
+  .device--left {
+    z-index: 2;
+    transform: translate(-100%, -47%) rotate(-6deg) scale(0.84);
+  }
+
+  .device--right {
+    z-index: 1;
+    transform: translate(0%, -47%) rotate(6deg) scale(0.84);
+  }
+
+  .stack:hover .device--front {
+    transform: translate(-50%, -52%);
+  }
+
+  .stack:hover .device--left {
+    transform: translate(-106%, -48%) rotate(-8deg) scale(0.84);
+  }
+
+  .stack:hover .device--right {
+    transform: translate(6%, -48%) rotate(8deg) scale(0.84);
+  }
+
+  .stack--landscape {
+    height: clamp(240px, 36vw, 420px);
+  }
+
+  .stack--landscape .device {
+    width: 84%;
+    height: auto;
+    border-radius: 24px;
+  }
+
+  .stack--landscape .device::after {
+    top: 50%;
+    left: 13px;
+    margin: -3.5px 0 0;
+  }
+
+  .stack--landscape .device :global(img) {
+    border-radius: 18px;
+  }
+
+  .stack--landscape .device--front {
+    transform: translate(-54%, -34%);
+  }
+
+  .stack--landscape .device--back {
+    z-index: 1;
+    transform: translate(-46%, -70%) scale(0.88);
+  }
+
+  .stack--landscape:hover .device--front {
+    transform: translate(-55%, -31%);
+  }
+
+  .stack--landscape:hover .device--back {
+    transform: translate(-45%, -74%) scale(0.88);
+  }
+
+  /* Details */
+
+  .app__details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 1px solid var(--line);
+  }
+
+  .app__col {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .app__col + .app__col {
+    border-top: 1px solid var(--line);
+  }
+
+  .app__col h4 {
+    margin-bottom: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .app__col .bullets {
+    --bullet: var(--app-accent);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  /* Gallery */
+
+  .gallery {
+    width: min(100% - 2rem, 1240px);
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    border-radius: 24px;
+    background: var(--bg-2);
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .gallery[open] {
+    display: flex;
+    flex-direction: column;
+    animation: gallery-in 0.45s var(--ease);
+  }
+
+  .gallery::backdrop {
+    background: rgb(5 5 7 / 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  @keyframes gallery-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+
+  .gallery__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .gallery__title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 550;
+  }
+
+  .gallery__title :global(img) {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .gallery__controls {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .gallery__track {
+    display: flex;
+    gap: 1rem;
+    padding: 1.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+  }
+
+  .gallery__slide {
+    flex: none;
+    scroll-snap-align: center;
+  }
+
+  .gallery__slide :global(img) {
+    width: auto;
+    height: min(72dvh, 780px);
+    border-radius: 18px;
+  }
+
+  .gallery--landscape .gallery__slide :global(img) {
+    width: min(86vw, 1100px);
+    height: auto;
+  }
+
+  @media (min-width: 880px) {
+    .app__details {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 0.8fr);
+    }
+
+    .app__col + .app__col {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app__top {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .app__visual {
+      padding: 2.5rem 1.5rem;
+    }
+
+    .app--flip .app__visual {
+      order: -1;
+    }
+
+    .device--left {
+      transform: translate(-100%, -47%) rotate(-6deg) scale(0.84);
+    }
+
+    .device--right {
+      transform: translate(0%, -47%) rotate(6deg) scale(0.84);
+    }
+
+    .stack:hover .device--left {
+      transform: translate(-104%, -48%) rotate(-7.5deg) scale(0.84);
+    }
+
+    .stack:hover .device--right {
+      transform: translate(4%, -48%) rotate(7.5deg) scale(0.84);
+    }
+  }
+</style>

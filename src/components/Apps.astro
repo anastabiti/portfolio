@@ -1,0 +1,49 @@
+---
+import AppShowcase from './AppShowcase.astro';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { apps } from '../data/apps';
+import { profile } from '../data/profile';
+---
+
+<section id="apps" class="section apps" aria-labelledby="apps-title">
+  <div class="container">
+    <div class="apps__head">
+      <SectionHead
+        index="01"
+        label="Apps on Google Play"
+        id="apps-title"
+        lead="Designed, built, tested and published end to end under TAB Labs, my independent studio. Every app here is live on Google Play."
+      >
+        Apps I’ve <span class="serif">shipped</span>
+      </SectionHead>
+      <a class="btn btn--ghost" href={profile.links.googlePlay} target="_blank" rel="noopener" data-reveal>
+        All my apps on Google Play <Icon name="arrow-up-right" />
+      </a>
+    </div>
+
+    <div class="apps__list">
+      {apps.map((app, i) => <AppShowcase app={app} flip={i % 2 === 1} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .apps {
+    padding-top: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .apps__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+  }
+
+  .apps__list {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+</style>

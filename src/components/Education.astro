@@ -1,0 +1,155 @@
+---
+import SectionHead from './SectionHead.astro';
+import { education, languages } from '../data/education';
+---
+
+<section id="education" class="section" aria-labelledby="education-title">
+  <div class="container">
+    <SectionHead
+      index="04"
+      label="Education"
+      id="education-title"
+      lead="I came to software from literature and business studies. 42’s project-based curriculum turned that curiosity into engineering."
+    >
+      Studies &amp; <span class="serif">languages</span>
+    </SectionHead>
+
+    <div class="edu">
+      <ol class="edu__list">
+        {
+          education.map((item, i) => (
+            <li class="edu__item" data-reveal style={`--delay: ${i * 70}ms`}>
+              <span class="edu__when">{item.period}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p class="edu__school">{item.school}</p>
+                {item.text && <p class="edu__text">{item.text}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <aside class="langs card" aria-labelledby="languages-title" data-reveal style="--delay: 120ms">
+        <h3 id="languages-title">Languages</h3>
+        <ul>
+          {
+            languages.map((language) => (
+              <li>
+                <div class="langs__row">
+                  <span>{language.name}</span>
+                  <span class="langs__level">{language.level}</span>
+                </div>
+                <span class="langs__bar" aria-hidden="true">
+                  <span style={`width: ${language.score * 20}%`} />
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 2rem 3rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .edu__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .edu__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem 2rem;
+    padding-block: 1.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu__when {
+    padding-top: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-3);
+  }
+
+  .edu__item h3 {
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .edu__school {
+    margin-top: 0.35rem;
+    color: var(--text-2);
+  }
+
+  .edu__text {
+    max-width: 60ch;
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-3);
+  }
+
+  .langs {
+    padding: 1.75rem;
+  }
+
+  .langs h3 {
+    font-size: 1.05rem;
+    font-weight: 550;
+  }
+
+  .langs ul {
+    display: grid;
+    gap: 1.15rem;
+    margin-top: 1.4rem;
+  }
+
+  .langs__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .langs__level {
+    align-self: center;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+
+  .langs__bar {
+    display: block;
+    height: 4px;
+    margin-top: 0.55rem;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--panel-2);
+  }
+
+  .langs__bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--text-2);
+  }
+
+  @media (min-width: 720px) {
+    .edu__item {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .edu {
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    }
+  }
+</style>

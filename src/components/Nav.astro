@@ -1,0 +1,212 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+
+const links = [
+  { href: '#apps', label: 'Apps' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#school', label: '42 Projects' },
+  { href: '#education', label: 'Education' },
+  { href: '#skills', label: 'Skills' },
+];
+---
+
+<header class="nav" data-nav>
+  <div class="nav__bar">
+    <a class="nav__brand" href="#top" aria-label={`${profile.name}, back to top`}>
+      <svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9"></rect>
+        <path d="M7 23 11.5 9 16 23M8.6 18.5h5.8M17.5 9h8M21.5 9v14"></path>
+      </svg>
+      <span>{profile.name}</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Sections">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+        <Icon name="sun" class="theme-sun" />
+        <Icon name="moon" class="theme-moon" />
+      </button>
+      <a class="btn btn--primary btn--sm nav__cta" href="#contact">Contact</a>
+      <button
+        class="icon-btn nav__toggle"
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Menu"
+      >
+        <Icon name="menu" class="menu-open" />
+        <Icon name="x" class="menu-close" />
+      </button>
+    </div>
+  </div>
+
+  <nav class="nav__menu" id="nav-menu" data-menu aria-label="Sections" hidden>
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0.75rem 0 auto;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .nav__bar,
+  .nav__menu {
+    width: min(100% - 1.5rem, 1200px);
+    margin-inline: auto;
+    pointer-events: auto;
+  }
+
+  .nav__bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 3.5rem;
+    padding: 0 0.5rem 0 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s;
+  }
+
+  .nav.is-scrolled .nav__bar,
+  .nav.is-open .nav__bar {
+    border-color: var(--line);
+    background: color-mix(in oklab, var(--bg) 78%, transparent);
+    box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  .nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .nav__mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav__mark rect {
+    fill: var(--accent);
+  }
+
+  .nav__mark path {
+    fill: none;
+    stroke: var(--on-accent);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nav__links {
+    display: none;
+    gap: 0.15rem;
+    margin-left: auto;
+  }
+
+  .nav__links a {
+    padding: 0.45rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    color: var(--text-2);
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+
+  .nav__links a:hover,
+  .nav__links a[aria-current='true'] {
+    background: var(--panel-2);
+    color: var(--text);
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+
+  .nav__cta {
+    display: none;
+  }
+
+  .nav__menu {
+    display: grid;
+    gap: 0.15rem;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: color-mix(in oklab, var(--bg) 92%, transparent);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .nav__menu[hidden] {
+    display: none;
+  }
+
+  .nav__menu a {
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    color: var(--text-2);
+  }
+
+  .nav__menu a:hover,
+  .nav__menu a[aria-current='true'] {
+    background: var(--panel-2);
+    color: var(--text);
+  }
+
+  :global(:root[data-theme='dark']) .nav :global(.theme-moon),
+  :global(:root[data-theme='light']) .nav :global(.theme-sun),
+  .nav :global(.menu-close),
+  .nav.is-open :global(.menu-open) {
+    display: none;
+  }
+
+  .nav.is-open :global(.menu-close) {
+    display: inline-block;
+  }
+
+  @media (min-width: 480px) {
+    .nav__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .nav__links {
+      display: flex;
+    }
+
+    .nav__actions {
+      margin-left: 0.5rem;
+    }
+
+    .nav__toggle,
+    .nav__menu {
+      display: none;
+    }
+  }
+</style>

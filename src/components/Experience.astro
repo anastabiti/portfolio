@@ -1,0 +1,105 @@
+---
+import SectionHead from './SectionHead.astro';
+import { experience } from '../data/experience';
+---
+
+<section id="experience" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <SectionHead
+      index="02"
+      label="Experience"
+      id="experience-title"
+      lead="A six-month full-stack internship on a fleet management platform, and my own studio where I take Android apps from idea to store."
+    >
+      Real projects, <span class="serif">real users</span>
+    </SectionHead>
+
+    <ol class="roles">
+      {
+        experience.map((job, i) => (
+          <li class="role" data-reveal style={`--delay: ${i * 80}ms`}>
+            <div class="role__side">
+              <span>{job.period}</span>
+              {job.duration && <span class="role__duration">{job.duration}</span>}
+            </div>
+            <div>
+              <h3 class="role__title">
+                {job.role} <span class="role__company">· {job.company}</span>
+              </h3>
+              <p class="role__context">{job.context}</p>
+              <ul class="bullets role__points">
+                {job.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              <ul class="chips role__stack">
+                {job.stack.map((item) => (
+                  <li class="chip">{item}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .roles {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem 3rem;
+    padding-block: clamp(1.75rem, 3.5vw, 2.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .role__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-3);
+  }
+
+  .role__duration {
+    color: var(--accent-text);
+  }
+
+  .role__title {
+    font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+    letter-spacing: -0.025em;
+  }
+
+  .role__company {
+    font-weight: 500;
+    color: var(--text-2);
+  }
+
+  .role__context {
+    margin-top: 0.45rem;
+    color: var(--text-3);
+  }
+
+  .role__points {
+    max-width: 64ch;
+    margin-top: 1.25rem;
+  }
+
+  .role__stack {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .role {
+      grid-template-columns: 13rem minmax(0, 1fr);
+    }
+  }
+</style>

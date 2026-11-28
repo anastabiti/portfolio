@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found · Anas Tabiti" noindex>
+  <main id="main" class="notfound">
+    <div class="container">
+      <p class="eyebrow"><b>404</b> Not found</p>
+      <h1>This page took a <span class="serif">wrong turn.</span></h1>
+      <p>The link may be broken, or the page may have moved.</p>
+      <a class="btn btn--primary btn--lg" href="/"><Icon name="arrow-right" /> Back to the homepage</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .notfound {
+    display: grid;
+    align-items: center;
+    min-height: 100vh;
+    padding-block: 6rem;
+  }
+
+  h1 {
+    max-width: 14ch;
+    margin-top: 1.25rem;
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  p:not(.eyebrow) {
+    margin-top: 1.25rem;
+    font-size: 1.1rem;
+    color: var(--text-2);
+  }
+
+  .btn {
+    margin-top: 2.25rem;
+  }
+</style>

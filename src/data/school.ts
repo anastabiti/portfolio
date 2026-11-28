@@ -1,0 +1,171 @@
+export const school = {
+  level: 15.88,
+  maxLevel: 21,
+  commonCore: '100%',
+};
+
+export interface FeaturedProject {
+  name: string;
+  kind: string;
+  description: string;
+  stack: string[];
+  hours: number;
+  year: string;
+  bonus?: boolean;
+  team?: boolean;
+  repo?: string;
+  wide?: boolean;
+}
+
+export const featured: FeaturedProject[] = [
+  {
+    name: 'ft_transcendence',
+    kind: 'Full-stack web app · team project',
+    description:
+      'A real-time multiplayer Pong website built as a team: live matches in the browser, chat with channels and direct messages, user profiles, friends and match history, and login through the 42 API with two-factor authentication.',
+    stack: ['TypeScript', 'WebSockets', 'PostgreSQL', 'OAuth 2.0', '2FA', 'Docker'],
+    hours: 245,
+    year: '2024',
+    team: true,
+    wide: true,
+  },
+  {
+    name: 'matcha',
+    kind: 'Dating web app',
+    description:
+      'A dating platform that suggests matches by distance, shared interests and fame rating, with real-time chat and notifications, email verification, JWT sessions and OAuth sign-in with Google, Discord and 42.',
+    stack: ['React', 'Express', 'Neo4j', 'Socket.io', 'JWT'],
+    hours: 98,
+    year: '2025',
+    bonus: true,
+    repo: 'https://github.com/anastabiti/Matcha-42',
+  },
+  {
+    name: 'Inception-of-Things',
+    kind: 'Kubernetes & GitOps',
+    description:
+      'Kubernetes from the ground up: a K3s server and worker provisioned with Vagrant, three apps routed by host name through an Ingress, then a K3d cluster where Argo CD deploys new versions straight from a Git repository.',
+    stack: ['Kubernetes', 'K3s', 'K3d', 'Vagrant', 'Argo CD'],
+    hours: 200,
+    year: '2025',
+    repo: 'https://github.com/anastabiti/inception_of-things',
+  },
+  {
+    name: 'cloud-1',
+    kind: 'Infrastructure as code',
+    description:
+      'One command deploys a containerized WordPress site to AWS: Ansible creates the EC2 instance, installs Docker and starts Nginx with TLS, WordPress on PHP-FPM and MariaDB with persistent volumes.',
+    stack: ['Ansible', 'AWS EC2', 'Docker Compose', 'Nginx', 'MariaDB'],
+    hours: 100,
+    year: '2025',
+    repo: 'https://github.com/anastabiti/Cloud-1',
+  },
+  {
+    name: 'Inception',
+    kind: 'Docker infrastructure',
+    description:
+      'A small production-style stack built from scratch with Docker Compose: hand-written images for NGINX (TLS only), WordPress with PHP-FPM and MariaDB, on an isolated network with persistent volumes.',
+    stack: ['Docker', 'Docker Compose', 'NGINX', 'TLS', 'MariaDB'],
+    hours: 150,
+    year: '2022',
+  },
+  {
+    name: 'ft_irc',
+    kind: 'Network server in C++98',
+    description:
+      'An IRC server that works with real IRC clients: non-blocking TCP sockets multiplexed with poll(), registration, channels, private messages and operator commands (KICK, INVITE, TOPIC, MODE).',
+    stack: ['C++98', 'TCP sockets', 'poll()', 'IRC protocol'],
+    hours: 175,
+    year: '2023',
+    repo: 'https://github.com/anastabiti/ft_irc',
+  },
+  {
+    name: 'minishell',
+    kind: 'Unix shell in C · team of two',
+    description:
+      'A bash-like shell: lexer and parser for quotes and variable expansion, pipes, redirections and heredocs, built-ins like cd, export and unset, exit codes, and Ctrl-C, Ctrl-D and Ctrl-\\ handled like in bash.',
+    stack: ['C', 'fork / execve', 'pipes', 'signals', 'readline'],
+    hours: 210,
+    year: '2022',
+    team: true,
+    repo: 'https://github.com/anastabiti/Minishell-atabiti-mkarim',
+  },
+  {
+    name: 'cub3D',
+    kind: 'Raycasting engine in C',
+    description:
+      'A first-person maze explorer in the style of Wolfenstein 3D: DDA raycasting, textured walls, map parsing and validation, and smooth keyboard and mouse controls, all drawn pixel by pixel with MiniLibX.',
+    stack: ['C', 'Raycasting', 'MiniLibX', 'Linear algebra'],
+    hours: 280,
+    year: '2022',
+    bonus: true,
+  },
+  {
+    name: 'darkly · snow-crash · UnleashTheBox',
+    kind: 'Offensive security · two of three with bonus',
+    description:
+      'Breaking into deliberately vulnerable systems: auditing a web app from anonymous visitor to administrator, eleven Linux exploitation levels from binary analysis to code injection, and a full machine compromise.',
+    stack: ['Web security', 'Privilege escalation', 'Reverse engineering', 'Linux'],
+    hours: 392,
+    year: '2025 — 2026',
+    wide: true,
+  },
+  {
+    name: 'Tokenizer',
+    kind: 'Smart contract',
+    description:
+      'TOKI42, a BEP-20 token for a peer-reward system: a Solidity contract built on OpenZeppelin, deployed and verified on the BNB Smart Chain testnet, with the design choices documented.',
+    stack: ['Solidity', 'OpenZeppelin', 'BEP-20'],
+    hours: 98,
+    year: '2025',
+    repo: 'https://github.com/anastabiti/Tokenizer',
+  },
+];
+
+export const areas = ['Web', 'DevOps & systems', 'C & Unix', 'C++', 'Graphics', 'Security', 'More'] as const;
+
+export interface ValidatedProject {
+  name: string;
+  area: (typeof areas)[number];
+  date: string;
+  /** Number of 42 projects the line stands for, e.g. the ten C++ modules. */
+  count?: number;
+  bonus?: boolean;
+}
+
+export const validated: ValidatedProject[] = [
+  { name: 'ft_transcendence', area: 'Web', date: 'Jan 2024' },
+  { name: 'matcha', area: 'Web', date: 'Feb 2025', bonus: true },
+
+  { name: 'Born2beroot', area: 'DevOps & systems', date: 'Dec 2021' },
+  { name: 'NetPractice', area: 'DevOps & systems', date: 'Aug 2022' },
+  { name: 'Inception', area: 'DevOps & systems', date: 'Dec 2022' },
+  { name: 'cloud-1', area: 'DevOps & systems', date: 'Apr 2025' },
+  { name: 'Inception-of-Things', area: 'DevOps & systems', date: 'Oct 2025' },
+
+  { name: 'Libft', area: 'C & Unix', date: 'Nov 2021' },
+  { name: 'ft_printf', area: 'C & Unix', date: 'Dec 2021' },
+  { name: 'get_next_line', area: 'C & Unix', date: 'Dec 2021' },
+  { name: 'minitalk', area: 'C & Unix', date: 'Jan 2022' },
+  { name: 'push_swap', area: 'C & Unix', date: 'Mar 2022' },
+  { name: 'Philosophers', area: 'C & Unix', date: 'May 2022' },
+  { name: 'minishell', area: 'C & Unix', date: 'Jul 2022' },
+
+  { name: 'CPP Modules 00 – 09', area: 'C++', date: '2022 – 2023', count: 10 },
+  { name: 'ft_irc', area: 'C++', date: 'Mar 2023' },
+
+  { name: 'so_long', area: 'Graphics', date: 'Mar 2022' },
+  { name: 'cub3D', area: 'Graphics', date: 'Oct 2022', bonus: true },
+
+  { name: 'darkly', area: 'Security', date: 'Apr 2025', bonus: true },
+  { name: 'snow-crash', area: 'Security', date: 'May 2025', bonus: true },
+  { name: 'UnleashTheBox', area: 'Security', date: 'Mar 2026' },
+
+  { name: 'Tokenizer', area: 'More', date: 'Sep 2025' },
+  { name: 'Python 00', area: 'More', date: 'Jan 2025' },
+  { name: 'Mobile 00 – 01', area: 'More', date: '2025 – 2026', count: 2 },
+  { name: 'ft_resume', area: 'More', date: 'Sep 2026' },
+];
+
+export const projectCount = validated.reduce((total, project) => total + (project.count ?? 1), 0);
+export const bonusCount = validated.filter((project) => project.bonus).length;

@@ -1,0 +1,478 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+import { areas, bonusCount, featured, projectCount, school, validated } from '../data/school';
+
+const levelPercent = Math.round((school.level / school.maxLevel) * 100);
+---
+
+<section id="school" class="section" aria-labelledby="school-title">
+  <div class="container">
+    <SectionHead
+      index="03"
+      label="42 Network"
+      id="school-title"
+      lead="42 has no teachers and no lectures: you learn by building projects that your peers review line by line. I started at 1337 in Khouribga, completed the common core there, and continued with the advanced cursus at 42 Paris."
+    >
+      Learning by <span class="serif">building</span>
+    </SectionHead>
+
+    <div class="school-top">
+      <div class="journey card" data-reveal>
+        <div class="journey__stop">
+          <span class="journey__when">2021</span>
+          <strong>1337 Khouribga</strong>
+          <span>UM6P · Morocco</span>
+        </div>
+        <svg class="journey__path" viewBox="0 0 200 70" aria-hidden="true">
+          <path id="journey-route" d="M6 62 C 60 -4, 140 -4, 194 62"></path>
+          <circle r="4">
+            <animateMotion dur="5s" repeatCount="indefinite">
+              <mpath href="#journey-route"></mpath>
+            </animateMotion>
+          </circle>
+        </svg>
+        <div class="journey__stop journey__stop--end">
+          <span class="journey__when">Today</span>
+          <strong>42 Paris</strong>
+          <span>Advanced cursus · France</span>
+        </div>
+        <p class="journey__note">
+          Selected through the Piscine in June 2021. Since then: C and C++, Unix, networking, DevOps, web, security and
+          mobile, each one a project reviewed by peers.
+        </p>
+      </div>
+
+      <dl class="school-stats card" data-reveal style="--delay: 80ms">
+        <div class="school-stat">
+          <dt>Level</dt>
+          <dd>
+            {school.level}<small>/ {school.maxLevel}</small>
+            <span class="meter" aria-hidden="true"><span style={`width: ${levelPercent}%`}></span></span>
+          </dd>
+        </div>
+        <div class="school-stat">
+          <dt>Common core</dt>
+          <dd>{school.commonCore}</dd>
+        </div>
+        <div class="school-stat">
+          <dt>Projects validated</dt>
+          <dd>{projectCount}</dd>
+        </div>
+        <div class="school-stat">
+          <dt>Passed with bonus</dt>
+          <dd>{bonusCount}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="projects">
+      {
+        featured.map((project, i) => (
+          <article
+            class:list={['project card', { 'project--wide': project.wide }]}
+            data-reveal
+            data-spotlight
+            style={`--delay: ${(i % 3) * 70}ms`}
+          >
+            <div class="project__top">
+              <h3 class="project__name">{project.name}</h3>
+              {project.bonus && (
+                <span class="badge">
+                  <Icon name="star" size={11} /> Bonus
+                </span>
+              )}
+            </div>
+            <p class="project__kind">{project.kind}</p>
+            <p class="project__desc">{project.description}</p>
+            <ul class="chips project__stack">
+              {project.stack.map((item) => (
+                <li class="chip">{item}</li>
+              ))}
+            </ul>
+            <div class="project__foot">
+              <span>{project.hours} h</span>
+              <span>{project.year}</span>
+              {project.team && <span>Team</span>}
+              {project.repo && (
+                <a href={project.repo} target="_blank" rel="noopener">
+                  <Icon name="code" size={15} /> Code
+                </a>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <details class="all card" data-reveal>
+      <summary>
+        <span>All {projectCount} validated projects</span>
+        <Icon name="chevron-down" class="all__chevron" />
+      </summary>
+      <div class="all__groups">
+        {
+          areas.map((area) => (
+            <div class="all__group">
+              <h4>{area}</h4>
+              <ul>
+                {validated
+                  .filter((project) => project.area === area)
+                  .map((project) => (
+                    <li>
+                      <span>
+                        {project.name}
+                        {project.bonus && <Icon name="star" size={11} class="all__star" />}
+                      </span>
+                      <span class="all__date">{project.date}</span>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="all__note"><Icon name="star" size={11} class="all__star" /> passed with bonus</p>
+    </details>
+  </div>
+</section>
+
+<style>
+  .school-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .journey {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.5rem 1rem;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .journey__stop {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .journey__stop--end {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .journey__when {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  .journey__stop strong {
+    font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .journey__stop span:last-child {
+    font-size: 0.85rem;
+    color: var(--text-3);
+  }
+
+  .journey__path {
+    align-self: center;
+    width: 100%;
+    min-width: 60px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .journey__path path {
+    fill: none;
+    stroke: var(--text-3);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 6;
+    stroke-linecap: round;
+  }
+
+  .journey__path circle {
+    fill: var(--accent);
+  }
+
+  .journey__note {
+    grid-column: 1 / -1;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.95rem;
+    color: var(--text-2);
+  }
+
+  .school-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .school-stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    padding: 1.4rem 1.5rem;
+  }
+
+  .school-stat:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+
+  .school-stat:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .school-stat dt {
+    font-size: 0.85rem;
+    color: var(--text-3);
+  }
+
+  .school-stat dd {
+    font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .school-stat small {
+    margin-left: 0.25em;
+    font-size: 0.42em;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text-3);
+  }
+
+  .meter {
+    display: block;
+    height: 4px;
+    margin-top: 0.85rem;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--panel-2);
+  }
+
+  .meter span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+  }
+
+  /* Featured projects */
+
+  .projects {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: dense;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .project {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .project::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, -30%),
+      color-mix(in oklab, var(--accent) 9%, transparent),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .project:hover {
+    border-color: var(--line-2);
+  }
+
+  .project:hover::before {
+    opacity: 1;
+  }
+
+  .project__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .project__name {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .project__kind {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-3);
+  }
+
+  .project__desc {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+
+  .project__stack {
+    margin-top: 1.25rem;
+  }
+
+  .project__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: auto;
+    padding-top: 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-3);
+  }
+
+  .project__foot a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    color: var(--text-2);
+    transition: color 0.2s;
+  }
+
+  .project__foot a:hover {
+    color: var(--text);
+  }
+
+  /* All validated projects */
+
+  .all {
+    margin-top: 1rem;
+  }
+
+  .all summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.6rem;
+    font-weight: 550;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .all summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .all summary :global(.all__chevron) {
+    color: var(--text-3);
+    transition: transform 0.4s var(--ease);
+  }
+
+  .all[open] summary :global(.all__chevron) {
+    transform: rotate(180deg);
+  }
+
+  .all__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 1.75rem 2.5rem;
+    padding: 0.5rem 1.6rem 1.25rem;
+  }
+
+  .all__group h4 {
+    margin-bottom: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+  }
+
+  .all__group li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.92rem;
+  }
+
+  .all__date {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-3);
+    align-self: center;
+  }
+
+  .all :global(.all__star) {
+    margin-left: 0.35rem;
+    color: var(--accent-text);
+    vertical-align: 0.05em;
+  }
+
+  .all__note {
+    padding: 0 1.6rem 1.4rem;
+    font-size: 0.8rem;
+    color: var(--text-3);
+  }
+
+  .all__note :global(.all__star) {
+    margin: 0 0.25rem 0 0;
+  }
+
+  @media (min-width: 720px) {
+    .projects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project--wide {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .school-top {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+
+    .projects {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .journey {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .journey__path {
+      display: none;
+    }
+  }
+</style>

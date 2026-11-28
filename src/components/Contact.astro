@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+
+const { email, cv, links, availability, roles } = profile;
+---
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact__card" data-reveal>
+      <div class="contact__glow" aria-hidden="true"></div>
+      <p class="eyebrow"><b>06</b> Contact</p>
+      <h2 class="contact__title" id="contact-title">Let’s build something <span class="serif">together.</span></h2>
+      <p class="contact__lead">{availability.text}</p>
+
+      <ul class="chips contact__roles" aria-label="Roles I’m looking for">
+        {roles.map((role) => <li class="chip">{role}</li>)}
+      </ul>
+
+      <div class="contact__actions">
+        {
+          email && (
+            <a class="btn btn--primary btn--lg" href={`mailto:${email}`}>
+              <Icon name="mail" /> {email}
+            </a>
+          )
+        }
+        <a
+          class:list={['btn btn--lg', email ? 'btn--ghost' : 'btn--primary']}
+          href={links.linkedin}
+          target="_blank"
+          rel="noopener"
+        >
+          <Icon name="linkedin" /> Message me on LinkedIn
+        </a>
+        <a class="btn btn--ghost btn--lg" href={links.github} target="_blank" rel="noopener">
+          <Icon name="github" /> GitHub
+        </a>
+        {
+          cv && (
+            <a class="btn btn--ghost btn--lg" href={cv} download>
+              <Icon name="download" /> Download my CV
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .contact__card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2rem, 7vw, 5.5rem);
+    border: 1px solid var(--line);
+    border-radius: 32px;
+    background: var(--panel);
+  }
+
+  .contact__glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(50% 70% at 100% 0%, color-mix(in oklab, var(--accent) 70%, transparent), transparent 70%),
+      radial-gradient(45% 60% at 0% 100%, color-mix(in oklab, #22c3dd 70%, transparent), transparent 70%);
+    opacity: calc(var(--glow) * 0.38);
+  }
+
+  .contact__title {
+    max-width: 15ch;
+    margin-top: 1.25rem;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .contact__title .serif {
+    font-size: 1.05em;
+  }
+
+  .contact__lead {
+    max-width: 56ch;
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: var(--text-2);
+  }
+
+  .contact__roles {
+    margin-top: 1.5rem;
+  }
+
+  .contact__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+</style>

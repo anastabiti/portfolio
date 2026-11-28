@@ -1,0 +1,388 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+import { apps } from '../data/apps';
+import { school, projectCount } from '../data/school';
+
+const stats = [
+  { value: String(apps.length), label: 'apps live on Google Play' },
+  { value: String(projectCount), label: 'projects validated at 42' },
+  { value: String(school.level), label: 'level at 42, common core done' },
+  { value: '6 mo', label: 'full-stack internship' },
+];
+
+const glow = apps
+  .slice(0, 3)
+  .map((app, i) => `--g${i + 1}: ${app.accent}`)
+  .join('; ');
+---
+
+<section class="hero" id="top" aria-label="Introduction">
+  <div class="hero__bg" aria-hidden="true"></div>
+
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      {
+        profile.availability.open && (
+          <a class="status" href="#contact" data-enter style="--i: 0">
+            <span class="dot" aria-hidden="true" />
+            {profile.availability.badge}
+          </a>
+        )
+      }
+      <h1 class="hero__name" data-enter style="--i: 1">{profile.name}</h1>
+      <p class="hero__role" data-enter style="--i: 2">
+        Backend &amp; mobile developer, <span class="serif">student at 42 Paris.</span>
+      </p>
+      <p class="hero__lead" data-enter style="--i: 3">
+        I build APIs, web apps and Android apps, and I take them all the way to production. My own apps are live on
+        Google Play, and my 42 projects range from a Unix shell in C to a Kubernetes GitOps pipeline.
+      </p>
+      <div class="hero__actions" data-enter style="--i: 4">
+        <a class="btn btn--primary btn--lg" href="#apps">See my apps <Icon name="arrow-down" /></a>
+        <a class="btn btn--ghost btn--lg" href={profile.links.linkedin} target="_blank" rel="noopener">
+          <Icon name="linkedin" /> LinkedIn
+        </a>
+        <a class="btn btn--ghost btn--lg" href={profile.links.github} target="_blank" rel="noopener">
+          <Icon name="github" /> GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__visual" data-enter style="--i: 3">
+      <div class="hero__glow" style={glow} aria-hidden="true"></div>
+      <div class="shelf">
+        <p class="shelf__head">
+          <span>Live on Google Play</span>
+          <span class="shelf__live"><span class="dot" aria-hidden="true"></span>{apps.length} apps</span>
+        </p>
+        <ul>
+          {
+            apps.map((app) => (
+              <li>
+                <a class="shelf__app" href={`#app-${app.slug}`}>
+                  <span class="shelf__icon">
+                    <Image src={app.icon} alt="" width={112} loading="eager" />
+                  </span>
+                  <span class="shelf__text">
+                    <strong>{app.name}</strong>
+                    <span>{app.kicker}</span>
+                  </span>
+                  <Icon name="arrow-right" class="shelf__arrow" />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="shelf__foot">
+          <span>Published by TAB Labs</span>
+          <span>Flutter · Android</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <dl class="stats" data-enter style="--i: 5">
+      {
+        stats.map((stat) => (
+          <div class="stat">
+            <dt>{stat.label}</dt>
+            <dd>{stat.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding-top: clamp(8.5rem, 17vw, 11.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero__bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-position: center top;
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 78%);
+  }
+
+  .hero__bg::after {
+    content: '';
+    position: absolute;
+    top: -35%;
+    left: 15%;
+    width: 70%;
+    height: 80%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--accent) 22%, transparent), transparent);
+    opacity: var(--glow);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.9rem 0.45rem 0.75rem;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--panel) 70%, transparent);
+    font-size: 0.85rem;
+    color: var(--text-2);
+    transition:
+      border-color 0.2s,
+      color 0.2s;
+  }
+
+  .status:hover {
+    border-color: var(--text-3);
+    color: var(--text);
+  }
+
+  .dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2.4s infinite;
+  }
+
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(61 220 132 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 9px rgb(61 220 132 / 0);
+    }
+  }
+
+  .hero__name {
+    margin-top: 1.75rem;
+    font-size: clamp(3rem, 10.5vw, 6.9rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+  }
+
+  .hero__role {
+    margin-top: 1.4rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+    font-weight: 450;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .hero__role .serif {
+    font-size: 1.1em;
+    color: var(--text-2);
+  }
+
+  .hero__lead {
+    margin-top: 1.25rem;
+    max-width: 36rem;
+    font-size: 1.06rem;
+    color: var(--text-2);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero__visual {
+    position: relative;
+  }
+
+  .hero__glow {
+    position: absolute;
+    inset: -14% -10%;
+    z-index: 0;
+    background:
+      radial-gradient(36% 34% at 22% 26%, var(--g1), transparent 70%),
+      radial-gradient(36% 34% at 84% 46%, var(--g2), transparent 70%),
+      radial-gradient(36% 34% at 40% 90%, var(--g3), transparent 70%);
+    filter: blur(44px);
+    opacity: var(--glow);
+    pointer-events: none;
+  }
+
+  .shelf {
+    position: relative;
+    z-index: 1;
+    padding: 0.5rem;
+    border: 1px solid var(--line-2);
+    border-radius: 26px;
+    background: color-mix(in oklab, var(--panel) 80%, transparent);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+  }
+
+  .shelf__head,
+  .shelf__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-3);
+  }
+
+  .shelf__head {
+    padding: 0.85rem 1rem 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .shelf__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-2);
+  }
+
+  .shelf__app {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 18px;
+    transition: background-color 0.25s;
+  }
+
+  .shelf__app:hover {
+    background: var(--panel-2);
+  }
+
+  .shelf__icon {
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .shelf__icon :global(img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .shelf__text strong {
+    display: block;
+    font-size: 1.02rem;
+    font-weight: 550;
+    letter-spacing: -0.01em;
+  }
+
+  .shelf__text span {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--text-3);
+  }
+
+  .shelf__app :global(.shelf__arrow) {
+    color: var(--text-3);
+    transition:
+      color 0.2s,
+      transform 0.4s var(--ease);
+  }
+
+  .shelf__app:hover :global(.shelf__arrow) {
+    color: var(--text);
+    transform: translateX(3px);
+  }
+
+  .shelf__foot {
+    margin-top: 0.35rem;
+    padding: 0.85rem 1rem 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+    border-top: 1px solid var(--line);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    padding: 1.5rem 1.25rem 0 0;
+  }
+
+  .stat dd {
+    font-size: clamp(2rem, 4vw, 2.85rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .stat dt {
+    font-size: 0.88rem;
+    color: var(--text-3);
+  }
+
+  [data-enter] {
+    animation: enter 1s var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 90ms + 60ms);
+  }
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+
+  @media (min-width: 860px) {
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stat + .stat {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 4.5rem;
+    }
+  }
+</style>
