@@ -52,7 +52,6 @@ export const ui = {
       roleAccent: 'student at 42 Paris.',
       lead: 'I build APIs, web apps and cross-platform apps, and I take them all the way to production. My own apps are live on Google Play and the Microsoft Store, and my 42 projects range from a Unix shell in C to a Kubernetes GitOps pipeline.',
       seeApps: 'See my apps',
-      cv: 'Download CV',
       shelf: 'Live in app stores',
       appsCount: (n: number) => `${n} apps`,
       publishedBy: 'Published by TAB Labs',
@@ -137,7 +136,12 @@ export const ui = {
       titleAccent: 'together.',
       roles: 'Roles I’m looking for',
       linkedin: 'Message me on LinkedIn',
-      cv: 'Download my CV',
+    },
+    cv: {
+      label: 'CV',
+      full: 'Download my CV',
+      inEnglish: 'Download my CV in English',
+      inFrench: 'Download my CV in French',
     },
     footer: {
       elsewhere: 'Elsewhere',
@@ -187,7 +191,6 @@ export const ui = {
       roleAccent: 'étudiant à 42 Paris.',
       lead: 'Je développe des API, des applis web et des applis multiplateformes, et je les mène jusqu’en production. Mes applis sont publiées sur Google Play et le Microsoft Store, et mes projets 42 vont d’un shell Unix en C à un pipeline GitOps sur Kubernetes.',
       seeApps: 'Voir mes applis',
-      cv: 'Télécharger mon CV',
       shelf: 'Disponibles sur les stores',
       appsCount: (n: number) => `${n} applis`,
       publishedBy: 'Publiées par TAB Labs',
@@ -272,7 +275,12 @@ export const ui = {
       titleAccent: 'ensemble.',
       roles: 'Postes recherchés',
       linkedin: 'Écrivez-moi sur LinkedIn',
-      cv: 'Télécharger mon CV',
+    },
+    cv: {
+      label: 'CV',
+      full: 'Télécharger mon CV',
+      inEnglish: 'Télécharger mon CV en anglais',
+      inFrench: 'Télécharger mon CV en français',
     },
     footer: {
       elsewhere: 'Ailleurs',

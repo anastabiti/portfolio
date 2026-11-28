@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import CvLinks from './CvLinks.astro';
 import { getApps, getProfile } from '../data/localized';
 import { projectCount, school } from '../data/school';
 import { formatNumber, localize, ui, type Lang } from '../i18n/ui';
@@ -47,10 +48,7 @@ const glow = apps
       <p class="hero__lead" data-enter style="--i: 3">{t.lead}</p>
       <div class="hero__actions" data-enter style="--i: 4">
         <a class="btn btn--primary btn--lg" href={localize('/#apps', lang)}>{t.seeApps} <Icon name="arrow-down" /></a>
-        <a class="btn btn--ghost btn--lg" href={profile.cv[lang]} download>
-          <Icon name="download" />
-          {t.cv}
-        </a>
+        <CvLinks lang={lang} />
         <a class="btn btn--ghost btn--lg" href={profile.links.linkedin} target="_blank" rel="noopener">
           <Icon name="linkedin" /> LinkedIn
         </a>

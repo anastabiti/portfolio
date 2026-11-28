@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import CvLinks from './CvLinks.astro';
 import { getProfile } from '../data/localized';
 import { ui, type Lang } from '../i18n/ui';
 
@@ -9,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = ui[lang].contact;
-const { email, cv, links, availability, roles } = getProfile(lang);
+const { email, links, availability, roles } = getProfile(lang);
 ---
 
 <section id="contact" class="section contact" aria-labelledby="contact-title">
@@ -43,9 +44,7 @@ const { email, cv, links, availability, roles } = getProfile(lang);
         <a class="btn btn--ghost btn--lg" href={links.github} target="_blank" rel="noopener">
           <Icon name="github" /> GitHub
         </a>
-        <a class="btn btn--ghost btn--lg" href={cv[lang]} download>
-          <Icon name="download" /> {t.cv}
-        </a>
+        <CvLinks lang={lang} full />
       </div>
     </div>
   </div>

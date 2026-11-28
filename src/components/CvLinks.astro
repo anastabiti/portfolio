@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/profile';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Longer labels, for places with more room. */
+  full?: boolean;
+}
+
+const { lang, full = false } = Astro.props;
+const t = ui[lang].cv;
+---
+
+<div class:list={['cv', { 'cv--full': full }]} role="group" aria-label={t.full}>
+  <span class="cv__label"><Icon name="download" /> {full ? t.full : t.label}</span>
+  <a class="cv__link" href={profile.cv.en} download hreflang="en" title={t.inEnglish} aria-label={t.inEnglish}>
+    {full ? 'English' : 'EN'}
+  </a>
+  <a class="cv__link" href={profile.cv.fr} download hreflang="fr" title={t.inFrench} aria-label={t.inFrench}>
+    {full ? 'Français' : 'FR'}
+  </a>
+</div>
+
+<style>
+  .cv {
+    display: inline-flex;
+    align-items: stretch;
+    height: 3.25rem;
+    overflow: hidden;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .cv__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0 1.1rem 0 1.4rem;
+  }
+
+  .cv__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 1.05rem;
+    border-left: 1px solid var(--line-2);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    color: var(--text-2);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .cv__link:last-child {
+    padding-right: 1.3rem;
+  }
+
+  .cv__link:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .cv__link:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .cv--full .cv__link {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    letter-spacing: 0;
+  }
+</style>
