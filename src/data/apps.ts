@@ -15,6 +15,15 @@ import scanshiftTools from '../assets/apps/scanshift/tools.webp';
 import scanshiftPdfTools from '../assets/apps/scanshift/pdf-tools.webp';
 import scanshiftSettings from '../assets/apps/scanshift/settings.webp';
 
+import volteIcon from '../assets/apps/volte-player/icon.webp';
+import volteLibrary from '../assets/apps/volte-player/library.webp';
+import voltePlayback from '../assets/apps/volte-player/playback.webp';
+import volteTracks from '../assets/apps/volte-player/tracks-decoder.webp';
+import volteFilters from '../assets/apps/volte-player/library-filters.webp';
+import volteSetup from '../assets/apps/volte-player/setup.webp';
+import volteSettings from '../assets/apps/volte-player/video-settings.webp';
+import volteShortcuts from '../assets/apps/volte-player/shortcuts.webp';
+
 import fishIcon from '../assets/apps/floaty-fish/icon.webp';
 import fishGameplay from '../assets/apps/floaty-fish/gameplay.webp';
 import fishUpgrades from '../assets/apps/floaty-fish/upgrades.webp';
@@ -32,12 +41,14 @@ export interface App {
   category: string;
   tagline: string;
   summary: string;
-  playUrl: string;
+  platform: 'Android' | 'Windows';
+  store: 'Google Play' | 'Microsoft Store';
+  storeUrl: string;
   accent: string;
   icon: ImageMetadata;
   /** The first three screenshots are the ones shown on the page; all of them open in the gallery. */
   screenshots: Screenshot[];
-  orientation: 'portrait' | 'landscape';
+  orientation: 'portrait' | 'landscape' | 'desktop';
   facts: { value: string; label: string }[];
   features: string[];
   engineering: string[];
@@ -53,7 +64,9 @@ export const apps: App[] = [
     tagline: 'A fast file manager with an encrypted private vault.',
     summary:
       'Browse, search, clean up and protect everything on your phone. Files moved to the vault are encrypted on the device and disappear from the gallery and from every other app.',
-    playUrl: 'https://play.google.com/store/apps/details?id=com.aams.vaultofiles',
+    platform: 'Android',
+    store: 'Google Play',
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.aams.vaultofiles',
     accent: '#22c3dd',
     icon: vaultoIcon,
     orientation: 'portrait',
@@ -93,7 +106,9 @@ export const apps: App[] = [
     tagline: 'Scan, read and convert documents. 100% on-device.',
     summary:
       'A document scanner and file converter that never uploads anything. The release build does not even request internet access.',
-    playUrl: 'https://play.google.com/store/apps/details?id=com.aams.footlumo',
+    platform: 'Android',
+    store: 'Google Play',
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.aams.footlumo',
     accent: '#7b61ff',
     icon: scanshiftIcon,
     orientation: 'portrait',
@@ -123,6 +138,48 @@ export const apps: App[] = [
     stack: ['Flutter', 'Dart', 'Kotlin', 'C++ / JNI', 'ML Kit', 'PDFBox', 'SQLite', 'Riverpod'],
   },
   {
+    slug: 'volte-player',
+    name: 'VOLTE Player',
+    kicker: 'Video & music player for Windows',
+    category: 'Entertainment',
+    tagline: 'One fast, offline home for the videos and music on your PC.',
+    summary:
+      'A paid desktop media library. Add your folders once and get separate video and music tabs, a player that remembers where you stopped, and even 360° and VR videos you can look around in.',
+    platform: 'Windows',
+    store: 'Microsoft Store',
+    storeUrl: 'https://apps.microsoft.com/detail/9p5p8k47x1ms',
+    accent: '#17bf74',
+    icon: volteIcon,
+    orientation: 'desktop',
+    screenshots: [
+      { src: volteLibrary, alt: 'VOLTE Player video library with folders shown as rows of thumbnails' },
+      { src: voltePlayback, alt: 'A video playing in VOLTE Player with the playback controls' },
+      { src: volteTracks, alt: 'Tracks and decoder panel: hardware decoding, audio track and subtitle choices' },
+      { src: volteFilters, alt: 'Video library search and filters for favorites, unwatched and in-progress videos' },
+      { src: volteSetup, alt: 'First-run setup asking for the video and music folders' },
+      { src: volteSettings, alt: 'Video settings: file types, FFmpeg tools for thumbnails and hover previews' },
+      { src: volteShortcuts, alt: 'Customizable keyboard shortcuts and subtitle size settings' },
+    ],
+    facts: [
+      { value: '$4.99', label: 'paid app, one-time purchase' },
+      { value: '360°', label: 'and 180° VR video playback' },
+      { value: 'GPU', label: 'decoding with Direct3D 11 or CUDA' },
+    ],
+    features: [
+      'Folders scanned once into separate video and music tabs, with thumbnails and hover previews',
+      'Resume where you stopped, favorites, audio and subtitle tracks, screenshots and custom keyboard shortcuts',
+      'Video folders as rows or a grid, and a music player with liked songs, repeat and play counts',
+      '360° and 180° videos, mono or stereo, that you can look around in',
+    ],
+    engineering: [
+      'Playback on libmpv through media_kit, with software, Direct3D 11 or NVIDIA CUDA decoding',
+      'The VR view is a GLSL fragment shader that projects equirectangular video from the viewer’s yaw, pitch and field of view',
+      'Thumbnails and hover previews made with FFmpeg into a disk cache, with a cap on parallel FFmpeg processes',
+      'A SQLite library and history, a single instance that reuses the open window for files opened from Explorer, and a tray menu',
+    ],
+    stack: ['Flutter', 'Dart', 'Windows', 'libmpv / media_kit', 'GLSL', 'FFmpeg', 'SQLite', 'MSIX'],
+  },
+  {
     slug: 'floaty-fish',
     name: 'Floaty Fish',
     kicker: '3D underwater action game',
@@ -130,7 +187,9 @@ export const apps: App[] = [
     tagline: 'A 3D ocean shooter with eight giant bosses.',
     summary:
       'Drag to swim while your fish fires on its own. Every level-up offers three upgrade cards, so each run builds a different combo on the way down to the Hadal Abyss.',
-    playUrl: 'https://play.google.com/store/apps/details?id=com.aams.floatyfish',
+    platform: 'Android',
+    store: 'Google Play',
+    storeUrl: 'https://play.google.com/store/apps/details?id=com.aams.floatyfish',
     accent: '#ff8c42',
     icon: fishIcon,
     orientation: 'landscape',

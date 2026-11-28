@@ -10,16 +10,16 @@ export interface Job {
 
 export const experience: Job[] = [
   {
-    role: 'Independent mobile developer',
+    role: 'Independent app developer',
     company: 'TAB Labs',
-    context: 'My own app studio on Google Play · Remote',
+    context: 'My own app studio on Google Play and the Microsoft Store · Remote',
     period: '2026 — Present',
     points: [
-      'Design, build and publish Android apps and games with Flutter, from the first prototype to the Google Play release and regular updates.',
+      'Design, build and publish Android and Windows apps and games with Flutter, from the first prototype to the store release and regular updates.',
       'Own the whole product: UX and branding, native Android code in Kotlin and C++, in-app purchases and ads, store listings in up to 20 languages, privacy and Play policy compliance.',
-      'Ship through Play Console testing tracks, with unit tests and release-build smoke tests before every upload.',
+      'Ship through Play Console testing tracks and Microsoft Store submissions (MSIX), with unit tests and release-build smoke tests before every upload.',
     ],
-    stack: ['Flutter', 'Dart', 'Kotlin', 'C++', 'Play Billing', 'AdMob', 'Play Console'],
+    stack: ['Flutter', 'Dart', 'Kotlin', 'C++', 'Play Billing', 'AdMob', 'Play Console', 'MSIX'],
   },
   {
     role: 'Full-stack developer intern',

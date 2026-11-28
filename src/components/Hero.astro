@@ -6,7 +6,7 @@ import { apps } from '../data/apps';
 import { school, projectCount } from '../data/school';
 
 const stats = [
-  { value: String(apps.length), label: 'apps live on Google Play' },
+  { value: String(apps.length), label: 'apps live in app stores' },
   { value: String(projectCount), label: 'projects validated at 42' },
   { value: String(school.level), label: 'level at 42, common core done' },
   { value: '6 mo', label: 'full-stack internship' },
@@ -36,8 +36,9 @@ const glow = apps
         Backend &amp; mobile developer, <span class="serif">student at 42 Paris.</span>
       </p>
       <p class="hero__lead" data-enter style="--i: 3">
-        I build APIs, web apps and Android apps, and I take them all the way to production. My own apps are live on
-        Google Play, and my 42 projects range from a Unix shell in C to a Kubernetes GitOps pipeline.
+        I build APIs, web apps and cross-platform apps, and I take them all the way to production. My own apps are live
+        on Google Play and the Microsoft Store, and my 42 projects range from a Unix shell in C to a Kubernetes GitOps
+        pipeline.
       </p>
       <div class="hero__actions" data-enter style="--i: 4">
         <a class="btn btn--primary btn--lg" href="#apps">See my apps <Icon name="arrow-down" /></a>
@@ -54,7 +55,7 @@ const glow = apps
       <div class="hero__glow" style={glow} aria-hidden="true"></div>
       <div class="shelf">
         <p class="shelf__head">
-          <span>Live on Google Play</span>
+          <span>Live in app stores</span>
           <span class="shelf__live"><span class="dot" aria-hidden="true"></span>{apps.length} apps</span>
         </p>
         <ul>
@@ -77,7 +78,7 @@ const glow = apps
         </ul>
         <p class="shelf__foot">
           <span>Published by TAB Labs</span>
-          <span>Flutter · Android</span>
+          <span>Flutter · Android & Windows</span>
         </p>
       </div>
     </div>

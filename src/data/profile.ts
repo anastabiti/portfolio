@@ -2,7 +2,7 @@ export const profile = {
   name: 'Anas Tabiti',
   role: 'Backend & mobile developer',
   description:
-    'Anas Tabiti, backend and mobile developer and student at 42 Paris. Android apps live on Google Play, 42 projects from C to Kubernetes, and a full-stack internship. Open to part-time roles.',
+    'Anas Tabiti, backend and mobile developer and student at 42 Paris. Android and Windows apps live on Google Play and the Microsoft Store, 42 projects from C to Kubernetes, and a full-stack internship. Open to part-time roles.',
   location: 'Paris area, France',
 
   availability: {

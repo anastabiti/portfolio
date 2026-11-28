@@ -8,8 +8,8 @@ export const skills = [
     items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'HTML & CSS'],
   },
   {
-    title: 'Mobile',
-    items: ['Flutter', 'Dart', 'Kotlin', 'Play Billing', 'AdMob', 'Play Games Services'],
+    title: 'Mobile & desktop',
+    items: ['Flutter', 'Dart', 'Kotlin', 'Windows (MSIX)', 'Play Billing', 'AdMob', 'Play Games Services'],
   },
   {
     title: 'Databases',

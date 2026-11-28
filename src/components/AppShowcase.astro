@@ -9,24 +9,25 @@ interface Props {
 }
 
 const { app, flip = false } = Astro.props;
-const landscape = app.orientation === 'landscape';
+const wide = app.orientation !== 'portrait';
+const desktop = app.orientation === 'desktop';
 const galleryId = `gallery-${app.slug}`;
 
-const positions = landscape ? ['front', 'back'] : ['front', 'left', 'right'];
+const positions = wide ? ['front', 'back'] : ['front', 'left', 'right'];
 const devices = app.screenshots.slice(0, positions.length).map((shot, i) => ({ ...shot, position: positions[i] }));
 
-const deviceImage = landscape
+const deviceImage = wide
   ? { widths: [520, 1040], sizes: '(min-width: 1024px) 420px, 76vw' }
   : { widths: [240, 480], sizes: '(min-width: 1024px) 230px, 42vw' };
 
-const galleryImage = landscape
+const galleryImage = wide
   ? { widths: [800, 1600], sizes: 'min(86vw, 1100px)' }
   : { widths: [405, 810], sizes: '(min-width: 768px) 405px, 75vw' };
 ---
 
 <article
   id={`app-${app.slug}`}
-  class:list={['app', { 'app--flip': flip, 'app--landscape': landscape }]}
+  class:list={['app', { 'app--flip': flip, 'app--landscape': wide }]}
   style={`--app-accent: ${app.accent}`}
   aria-labelledby={`app-${app.slug}-name`}
   data-reveal
@@ -39,7 +40,7 @@ const galleryImage = landscape
         </span>
         <div>
           <h3 class="app__name" id={`app-${app.slug}-name`}>{app.name}</h3>
-          <p class="app__meta">{app.category} · Android</p>
+          <p class="app__meta">{app.category} · {app.platform}</p>
         </div>
       </div>
 
@@ -47,8 +48,9 @@ const galleryImage = landscape
       <p class="app__summary">{app.summary}</p>
 
       <div class="app__actions">
-        <a class="btn btn--primary" href={app.playUrl} target="_blank" rel="noopener">
-          Get it on Google Play <Icon name="arrow-up-right" />
+        <a class="btn btn--primary" href={app.storeUrl} target="_blank" rel="noopener">
+          {app.store === 'Microsoft Store' ? 'Get it from the Microsoft Store' : 'Get it on Google Play'}
+          <Icon name="arrow-up-right" />
         </a>
         <button class="btn btn--ghost" type="button" data-gallery-open={galleryId}>
           <Icon name="images" />
@@ -70,7 +72,7 @@ const galleryImage = landscape
 
     <div class="app__visual">
       <button
-        class:list={['stack', { 'stack--landscape': landscape }]}
+        class:list={['stack', { 'stack--landscape': wide, 'stack--desktop': desktop }]}
         type="button"
         data-gallery-open={galleryId}
         aria-label={`Open ${app.name} screenshots`}
@@ -110,7 +112,7 @@ const galleryImage = landscape
     </div>
   </div>
 
-  <dialog class:list={['gallery', { 'gallery--landscape': landscape }]} id={galleryId} aria-label={`${app.name} screenshots`}>
+  <dialog class:list={['gallery', { 'gallery--landscape': wide }]} id={galleryId} aria-label={`${app.name} screenshots`}>
     <div class="gallery__head">
       <p class="gallery__title">
         <Image src={app.icon} alt="" width={64} />
@@ -393,6 +395,24 @@ const galleryImage = landscape
 
   .stack--landscape:hover .device--back {
     transform: translate(-45%, -74%) scale(0.88);
+  }
+
+  .stack--desktop .device {
+    padding: 0;
+    border-radius: 12px;
+    background: #050506;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.12),
+      0 30px 60px -24px rgb(0 0 0 / 0.65),
+      0 12px 24px -12px rgb(0 0 0 / 0.45);
+  }
+
+  .stack--desktop .device::after {
+    display: none;
+  }
+
+  .stack--desktop .device :global(img) {
+    border-radius: 12px;
   }
 
   /* Details */
