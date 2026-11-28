@@ -1,17 +1,21 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { skills } from '../data/skills';
+import { getSkills } from '../data/localized';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].skills;
+const skills = getSkills(lang);
 ---
 
 <section id="skills" class="section" aria-labelledby="skills-title">
   <div class="container">
-    <SectionHead
-      index="05"
-      label="Skills"
-      id="skills-title"
-      lead="What I use day to day, across backend, web, mobile and infrastructure. Everything listed here is in a project above."
-    >
-      My <span class="serif">toolbox</span>
+    <SectionHead index="05" label={t.label} id="skills-title" lead={t.lead}>
+      {t.title}{' '}<span class="serif">{t.titleAccent}</span>
     </SectionHead>
 
     <div class="skills">

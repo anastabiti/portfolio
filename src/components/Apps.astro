@@ -2,28 +2,32 @@
 import AppShowcase from './AppShowcase.astro';
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
-import { apps } from '../data/apps';
-import { profile } from '../data/profile';
+import { getApps, getProfile } from '../data/localized';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].apps;
+const apps = getApps(lang);
+const profile = getProfile(lang);
 ---
 
 <section id="apps" class="section apps" aria-labelledby="apps-title">
   <div class="container">
     <div class="apps__head">
-      <SectionHead
-        index="01"
-        label="Published apps"
-        id="apps-title"
-        lead="Designed, built, tested and published end to end under TAB Labs, my independent studio. Every app here is live on Google Play or the Microsoft Store."
-      >
-        Apps I’ve <span class="serif">shipped</span>
+      <SectionHead index="01" label={t.label} id="apps-title" lead={t.lead}>
+        {t.title}{' '}<span class="serif">{t.titleAccent}</span>
       </SectionHead>
       <a class="btn btn--ghost" href={profile.links.googlePlay} target="_blank" rel="noopener" data-reveal>
-        All my apps on Google Play <Icon name="arrow-up-right" />
+        {t.allOnPlay} <Icon name="arrow-up-right" />
       </a>
     </div>
 
     <div class="apps__list">
-      {apps.map((app, i) => <AppShowcase app={app} flip={i % 2 === 1} />)}
+      {apps.map((app, i) => <AppShowcase app={app} flip={i % 2 === 1} lang={lang} />)}
     </div>
   </div>
 </section>

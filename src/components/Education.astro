@@ -1,17 +1,22 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { education, languages } from '../data/education';
+import { getEducation, getLanguages } from '../data/localized';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].education;
+const education = getEducation(lang);
+const languages = getLanguages(lang);
 ---
 
 <section id="education" class="section" aria-labelledby="education-title">
   <div class="container">
-    <SectionHead
-      index="04"
-      label="Education"
-      id="education-title"
-      lead="I came to software from literature and business studies. 42’s project-based curriculum turned that curiosity into engineering."
-    >
-      Studies &amp; <span class="serif">languages</span>
+    <SectionHead index="04" label={t.label} id="education-title" lead={t.lead}>
+      {t.title}{' '}<span class="serif">{t.titleAccent}</span>
     </SectionHead>
 
     <div class="edu">
@@ -31,7 +36,7 @@ import { education, languages } from '../data/education';
       </ol>
 
       <aside class="langs card" aria-labelledby="languages-title" data-reveal style="--delay: 120ms">
-        <h3 id="languages-title">Languages</h3>
+        <h3 id="languages-title">{t.languages}</h3>
         <ul>
           {
             languages.map((language) => (

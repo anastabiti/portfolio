@@ -113,6 +113,17 @@ export const featured: FeaturedProject[] = [
     brief: 'cub3d',
   },
   {
+    name: 'so_long',
+    kind: '2D game in C',
+    description:
+      'My first graphics project: a top-down game where you collect every treasure, then reach the ship to escape. Map validation, sprites and a move counter, drawn with MiniLibX.',
+    stack: ['C', 'MiniLibX', 'XPM sprites'],
+    hours: 60,
+    year: '2022',
+    brief: 'so_long',
+    repo: 'https://github.com/anastabiti/-so_long-',
+  },
+  {
     name: 'darkly · snow-crash · UnleashTheBox',
     kind: 'Offensive security · two of three with bonus',
     description:
@@ -120,7 +131,6 @@ export const featured: FeaturedProject[] = [
     stack: ['Web security', 'Privilege escalation', 'Reverse engineering', 'Linux'],
     hours: 392,
     year: '2025 — 2026',
-    wide: true,
   },
   {
     name: 'Tokenizer',

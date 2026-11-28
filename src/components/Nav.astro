@@ -1,19 +1,30 @@
 ---
 import Icon from './Icon.astro';
 import { profile } from '../data/profile';
+import { localize, otherLang, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** The same page in the other language. */
+  alt: string;
+}
+
+const { lang, alt } = Astro.props;
+const t = ui[lang].nav;
+const other = otherLang(lang);
 
 const links = [
-  { href: '/#apps', label: 'Apps' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#school', label: '42 Projects' },
-  { href: '/#education', label: 'Education' },
-  { href: '/#skills', label: 'Skills' },
+  { href: localize('/#apps', lang), label: t.apps },
+  { href: localize('/#experience', lang), label: t.experience },
+  { href: localize('/#school', lang), label: t.school },
+  { href: localize('/#education', lang), label: t.education },
+  { href: localize('/#skills', lang), label: t.skills },
 ];
 ---
 
 <header class="nav" data-nav>
   <div class="nav__bar">
-    <a class="nav__brand" href="/#top" aria-label={`${profile.name}, back to top`}>
+    <a class="nav__brand" href={localize('/#top', lang)} aria-label={`${profile.name}, ${t.top}`}>
       <svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="9"></rect>
         <path d="M7 23 11.5 9 16 23M8.6 18.5h5.8M17.5 9h8M21.5 9v14"></path>
@@ -21,23 +32,34 @@ const links = [
       <span>{profile.name}</span>
     </a>
 
-    <nav class="nav__links" aria-label="Sections">
+    <nav class="nav__links" aria-label={t.sections}>
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
 
     <div class="nav__actions">
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+      <a
+        class="icon-btn nav__lang"
+        href={alt}
+        hreflang={other}
+        lang={other}
+        data-lang-switch={other}
+        title={t.switchTo}
+        aria-label={t.switchTo}
+      >
+        {other.toUpperCase()}
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label={t.theme}>
         <Icon name="sun" class="theme-sun" />
         <Icon name="moon" class="theme-moon" />
       </button>
-      <a class="btn btn--primary btn--sm nav__cta" href="/#contact">Contact</a>
+      <a class="btn btn--primary btn--sm nav__cta" href={localize('/#contact', lang)}>{t.contact}</a>
       <button
         class="icon-btn nav__toggle"
         type="button"
         data-menu-toggle
         aria-expanded="false"
         aria-controls="nav-menu"
-        aria-label="Menu"
+        aria-label={t.menu}
       >
         <Icon name="menu" class="menu-open" />
         <Icon name="x" class="menu-close" />
@@ -45,9 +67,9 @@ const links = [
     </div>
   </div>
 
-  <nav class="nav__menu" id="nav-menu" data-menu aria-label="Sections" hidden>
+  <nav class="nav__menu" id="nav-menu" data-menu aria-label={t.sections} hidden>
     {links.map((link) => <a href={link.href}>{link.label}</a>)}
-    <a href="/#contact">Contact</a>
+    <a href={localize('/#contact', lang)}>{t.contact}</a>
   </nav>
 </header>
 
@@ -146,6 +168,13 @@ const links = [
 
   .nav__cta {
     display: none;
+  }
+
+  .nav__lang {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
   }
 
   .nav__menu {

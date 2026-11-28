@@ -1,0 +1,16 @@
+---
+import BriefPage from '../../../components/BriefPage.astro';
+import { getBriefs } from '../../../data/briefs';
+
+export function getStaticPaths() {
+  const briefs = getBriefs('fr');
+  return briefs.map((brief, i) => ({
+    params: { slug: brief.slug },
+    props: { brief, prev: briefs[i - 1], next: briefs[i + 1] },
+  }));
+}
+
+const { brief, prev, next } = Astro.props;
+---
+
+<BriefPage lang="fr" brief={brief} prev={prev} next={next} />

@@ -112,6 +112,19 @@ function setupGalleries() {
   });
 }
 
+function setupLanguageSwitch() {
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', link.dataset.langSwitch ?? '');
+      } catch {
+        // Private mode: the switch still works, it just won't be remembered.
+      }
+      if (location.hash) link.href = link.href.split('#')[0] + location.hash;
+    });
+  });
+}
+
 function setupVideos() {
   const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
   if (!videos.length) return;
@@ -144,6 +157,7 @@ function setupSpotlight() {
 }
 
 setupTheme();
+setupLanguageSwitch();
 setupNav();
 setupReveal();
 setupGalleries();

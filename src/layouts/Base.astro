@@ -3,22 +3,26 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/global.css';
-import { profile } from '../data/profile';
+import { getProfile } from '../data/localized';
+import { otherLang, type Lang } from '../i18n/ui';
 
 interface Props {
+  lang?: Lang;
   title?: string;
   description?: string;
+  /** This page's path in each language, for hreflang links and the automatic French version. */
+  alternates?: Record<Lang, string>;
   noindex?: boolean;
 }
 
-const {
-  title = `${profile.name} · ${profile.role}`,
-  description = profile.description,
-  noindex = false,
-} = Astro.props;
+const { lang = 'en', alternates, noindex = false } = Astro.props;
+const profile = getProfile(lang);
+const title = Astro.props.title ?? `${profile.name} · ${profile.role}`;
+const description = Astro.props.description ?? profile.description;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+const alt = alternates?.[otherLang(lang)];
+const ogImage = new URL(lang === 'fr' ? '/og-fr.png' : '/og.png', Astro.site);
 
 const person = {
   '@context': 'https://schema.org',
@@ -26,12 +30,13 @@ const person = {
   name: profile.name,
   url: Astro.site?.href,
   jobTitle: profile.role,
+  email: profile.email ? `mailto:${profile.email}` : undefined,
   sameAs: [profile.links.github, profile.links.linkedin],
 };
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang={lang} data-theme="dark" data-alt={alt}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,6 +45,15 @@ const person = {
     <meta name="author" content={profile.name} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="en" href={new URL(alternates.en, Astro.site)} />
+          <link rel="alternate" hreflang="fr" href={new URL(alternates.fr, Astro.site)} />
+          <link rel="alternate" hreflang="x-default" href={new URL(alternates.en, Astro.site)} />
+        </>
+      )
+    }
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#09090b" />
@@ -49,6 +63,8 @@ const person = {
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_US' : 'fr_FR'} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -64,12 +80,49 @@ const person = {
           var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
           root.dataset.theme = saved || (prefersLight ? 'light' : 'dark');
         } catch (e) {}
+
+        // Language: a choice made with the EN / FR button always wins. Without one, visitors
+        // in France get the French site: right away when their timezone is Paris, otherwise
+        // after a one-time IP country lookup that is remembered for next visits.
+        var alt = root.dataset.alt;
+        if (!alt) return;
+        var go = function () {
+          location.replace(alt + location.hash);
+        };
+        try {
+          var chosen = localStorage.getItem('lang');
+          if (chosen) {
+            if (chosen !== root.lang) go();
+            return;
+          }
+          if (root.lang !== 'en') return;
+          var country = localStorage.getItem('country');
+          if (country) {
+            if (country === 'FR') go();
+            return;
+          }
+          if (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Europe/Paris') {
+            localStorage.setItem('country', 'FR');
+            go();
+            return;
+          }
+          fetch('https://api.country.is/')
+            .then(function (response) {
+              return response.json();
+            })
+            .then(function (data) {
+              if (!data || !data.country) return;
+              localStorage.setItem('country', data.country);
+              if (data.country === 'FR' && !localStorage.getItem('lang')) go();
+            })
+            .catch(function () {});
+        } catch (e) {}
       })();
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
     <slot />
     <script>
       import '../scripts/site';

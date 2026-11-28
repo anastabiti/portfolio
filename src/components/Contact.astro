@@ -1,19 +1,26 @@
 ---
 import Icon from './Icon.astro';
-import { profile } from '../data/profile';
+import { getProfile } from '../data/localized';
+import { ui, type Lang } from '../i18n/ui';
 
-const { email, cv, links, availability, roles } = profile;
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].contact;
+const { email, cv, links, availability, roles } = getProfile(lang);
 ---
 
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <div class="container">
     <div class="contact__card" data-reveal>
       <div class="contact__glow" aria-hidden="true"></div>
-      <p class="eyebrow"><b>06</b> Contact</p>
-      <h2 class="contact__title" id="contact-title">Let’s build something <span class="serif">together.</span></h2>
+      <p class="eyebrow"><b>06</b> {t.label}</p>
+      <h2 class="contact__title" id="contact-title">{t.title}{' '}<span class="serif">{t.titleAccent}</span></h2>
       <p class="contact__lead">{availability.text}</p>
 
-      <ul class="chips contact__roles" aria-label="Roles I’m looking for">
+      <ul class="chips contact__roles" aria-label={t.roles}>
         {roles.map((role) => <li class="chip">{role}</li>)}
       </ul>
 
@@ -31,18 +38,14 @@ const { email, cv, links, availability, roles } = profile;
           target="_blank"
           rel="noopener"
         >
-          <Icon name="linkedin" /> Message me on LinkedIn
+          <Icon name="linkedin" /> {t.linkedin}
         </a>
         <a class="btn btn--ghost btn--lg" href={links.github} target="_blank" rel="noopener">
           <Icon name="github" /> GitHub
         </a>
-        {
-          cv && (
-            <a class="btn btn--ghost btn--lg" href={cv} download>
-              <Icon name="download" /> Download my CV
-            </a>
-          )
-        }
+        <a class="btn btn--ghost btn--lg" href={cv[lang]} download>
+          <Icon name="download" /> {t.cv}
+        </a>
       </div>
     </div>
   </div>

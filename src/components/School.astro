@@ -1,20 +1,25 @@
 ---
 import Icon from './Icon.astro';
 import SectionHead from './SectionHead.astro';
-import { areas, bonusCount, featured, projectCount, school, validated } from '../data/school';
+import { getFeatured } from '../data/localized';
+import { areas, bonusCount, projectCount, school, validated } from '../data/school';
+import { formatNumber, localDate, localize, ui, type Lang } from '../i18n/ui';
 
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].school;
+const featured = getFeatured(lang);
 const levelPercent = Math.round((school.level / school.maxLevel) * 100);
+const commonCore = lang === 'fr' ? school.commonCore.replace('%', ' %') : school.commonCore;
 ---
 
 <section id="school" class="section" aria-labelledby="school-title">
   <div class="container">
-    <SectionHead
-      index="03"
-      label="42 Network"
-      id="school-title"
-      lead="42 has no teachers and no lectures: you learn by building projects that your peers review line by line. I started at 1337 in Khouribga, completed the common core there, and continued with the advanced cursus at 42 Paris."
-    >
-      Learning by <span class="serif">building</span>
+    <SectionHead index="03" label={t.label} id="school-title" lead={t.lead}>
+      {t.title}{' '}<span class="serif">{t.titleAccent}</span>
     </SectionHead>
 
     <div class="school-top">
@@ -22,7 +27,7 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
         <div class="journey__stop">
           <span class="journey__when">2021</span>
           <strong>1337 Khouribga</strong>
-          <span>UM6P · Morocco</span>
+          <span>{t.firstCampus}</span>
         </div>
         <svg class="journey__path" viewBox="0 0 200 70" aria-hidden="true">
           <path id="journey-route" d="M6 62 C 60 -4, 140 -4, 194 62"></path>
@@ -33,34 +38,31 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
           </circle>
         </svg>
         <div class="journey__stop journey__stop--end">
-          <span class="journey__when">Today</span>
+          <span class="journey__when">{t.today}</span>
           <strong>42 Paris</strong>
-          <span>Advanced cursus · France</span>
+          <span>{t.secondCampus}</span>
         </div>
-        <p class="journey__note">
-          Selected through the Piscine in June 2021. Since then: C and C++, Unix, networking, DevOps, web, security and
-          mobile, each one a project reviewed by peers.
-        </p>
+        <p class="journey__note">{t.note}</p>
       </div>
 
       <dl class="school-stats card" data-reveal style="--delay: 80ms">
         <div class="school-stat">
-          <dt>Level</dt>
+          <dt>{t.level}</dt>
           <dd>
-            {school.level}<small>/ {school.maxLevel}</small>
+            {formatNumber(school.level, lang)}<small>/ {school.maxLevel}</small>
             <span class="meter" aria-hidden="true"><span style={`width: ${levelPercent}%`}></span></span>
           </dd>
         </div>
         <div class="school-stat">
-          <dt>Common core</dt>
-          <dd>{school.commonCore}</dd>
+          <dt>{t.commonCore}</dt>
+          <dd>{commonCore}</dd>
         </div>
         <div class="school-stat">
-          <dt>Projects validated</dt>
+          <dt>{t.validated}</dt>
           <dd>{projectCount}</dd>
         </div>
         <div class="school-stat">
-          <dt>Passed with bonus</dt>
+          <dt>{t.bonus}</dt>
           <dd>{bonusCount}</dd>
         </div>
       </dl>
@@ -80,7 +82,7 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
                 {project.brief ? (
                   <a
                     class="project__link"
-                    href={`/projects/${project.brief}/`}
+                    href={localize(`/projects/${project.brief}/`, lang)}
                     style={`view-transition-name: project-${project.brief}`}
                   >
                     {project.name}
@@ -91,7 +93,7 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
               </h3>
               {project.bonus && (
                 <span class="badge">
-                  <Icon name="star" size={11} /> Bonus
+                  <Icon name="star" size={11} /> {t.bonusBadge}
                 </span>
               )}
             </div>
@@ -105,15 +107,15 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
             <div class="project__foot">
               <span>{project.hours} h</span>
               <span>{project.year}</span>
-              {project.team && <span>Team</span>}
+              {project.team && <span>{t.team}</span>}
               {project.brief && (
                 <span class="project__more">
-                  Read the brief <Icon name="arrow-right" size={14} />
+                  {t.readBrief} <Icon name="arrow-right" size={14} />
                 </span>
               )}
               {project.repo && (
                 <a href={project.repo} target="_blank" rel="noopener">
-                  <Icon name="code" size={15} /> Code
+                  <Icon name="code" size={15} /> {t.code}
                 </a>
               )}
             </div>
@@ -124,14 +126,14 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
 
     <details class="all card" data-reveal>
       <summary>
-        <span>All {projectCount} validated projects</span>
+        <span>{t.all(projectCount)}</span>
         <Icon name="chevron-down" class="all__chevron" />
       </summary>
       <div class="all__groups">
         {
           areas.map((area) => (
             <div class="all__group">
-              <h4>{area}</h4>
+              <h4>{t.areas[area] ?? area}</h4>
               <ul>
                 {validated
                   .filter((project) => project.area === area)
@@ -141,7 +143,7 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
                         {project.name}
                         {project.bonus && <Icon name="star" size={11} class="all__star" />}
                       </span>
-                      <span class="all__date">{project.date}</span>
+                      <span class="all__date">{localDate(project.date, lang)}</span>
                     </li>
                   ))}
               </ul>
@@ -149,7 +151,7 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
           ))
         }
       </div>
-      <p class="all__note"><Icon name="star" size={11} class="all__star" /> passed with bonus</p>
+      <p class="all__note"><Icon name="star" size={11} class="all__star" /> {t.bonusNote}</p>
     </details>
   </div>
 </section>

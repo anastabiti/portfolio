@@ -1,15 +1,24 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { profile } from '../data/profile';
-import { apps } from '../data/apps';
-import { school, projectCount } from '../data/school';
+import { getApps, getProfile } from '../data/localized';
+import { projectCount, school } from '../data/school';
+import { formatNumber, localize, ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].hero;
+const profile = getProfile(lang);
+const apps = getApps(lang);
 
 const stats = [
-  { value: String(apps.length), label: 'apps live in app stores' },
-  { value: String(projectCount), label: 'projects validated at 42' },
-  { value: String(school.level), label: 'level at 42, common core done' },
-  { value: '6 mo', label: 'full-stack internship' },
+  { value: String(apps.length), label: t.stats.apps },
+  { value: String(projectCount), label: t.stats.projects },
+  { value: formatNumber(school.level, lang), label: t.stats.level },
+  { value: t.stats.internshipValue, label: t.stats.internship },
 ];
 
 const glow = apps
@@ -18,14 +27,14 @@ const glow = apps
   .join('; ');
 ---
 
-<section class="hero" id="top" aria-label="Introduction">
+<section class="hero" id="top" aria-label={t.label}>
   <div class="hero__bg" aria-hidden="true"></div>
 
   <div class="container hero__grid">
     <div class="hero__copy">
       {
         profile.availability.open && (
-          <a class="status" href="#contact" data-enter style="--i: 0">
+          <a class="status" href={localize('/#contact', lang)} data-enter style="--i: 0">
             <span class="dot" aria-hidden="true" />
             {profile.availability.badge}
           </a>
@@ -33,15 +42,15 @@ const glow = apps
       }
       <h1 class="hero__name" data-enter style="--i: 1">{profile.name}</h1>
       <p class="hero__role" data-enter style="--i: 2">
-        Backend &amp; mobile developer, <span class="serif">student at 42 Paris.</span>
+        {t.role}{' '}<span class="serif">{t.roleAccent}</span>
       </p>
-      <p class="hero__lead" data-enter style="--i: 3">
-        I build APIs, web apps and cross-platform apps, and I take them all the way to production. My own apps are live
-        on Google Play and the Microsoft Store, and my 42 projects range from a Unix shell in C to a Kubernetes GitOps
-        pipeline.
-      </p>
+      <p class="hero__lead" data-enter style="--i: 3">{t.lead}</p>
       <div class="hero__actions" data-enter style="--i: 4">
-        <a class="btn btn--primary btn--lg" href="#apps">See my apps <Icon name="arrow-down" /></a>
+        <a class="btn btn--primary btn--lg" href={localize('/#apps', lang)}>{t.seeApps} <Icon name="arrow-down" /></a>
+        <a class="btn btn--ghost btn--lg" href={profile.cv[lang]} download>
+          <Icon name="download" />
+          {t.cv}
+        </a>
         <a class="btn btn--ghost btn--lg" href={profile.links.linkedin} target="_blank" rel="noopener">
           <Icon name="linkedin" /> LinkedIn
         </a>
@@ -55,14 +64,14 @@ const glow = apps
       <div class="hero__glow" style={glow} aria-hidden="true"></div>
       <div class="shelf">
         <p class="shelf__head">
-          <span>Live in app stores</span>
-          <span class="shelf__live"><span class="dot" aria-hidden="true"></span>{apps.length} apps</span>
+          <span>{t.shelf}</span>
+          <span class="shelf__live"><span class="dot" aria-hidden="true"></span>{t.appsCount(apps.length)}</span>
         </p>
         <ul>
           {
             apps.map((app) => (
               <li>
-                <a class="shelf__app" href={`#app-${app.slug}`}>
+                <a class="shelf__app" href={localize(`/#app-${app.slug}`, lang)}>
                   <span class="shelf__icon">
                     <Image src={app.icon} alt="" width={112} loading="eager" />
                   </span>
@@ -77,8 +86,8 @@ const glow = apps
           }
         </ul>
         <p class="shelf__foot">
-          <span>Published by TAB Labs</span>
-          <span>Flutter · Android & Windows</span>
+          <span>{t.publishedBy}</span>
+          <span>{t.platforms}</span>
         </p>
       </div>
     </div>

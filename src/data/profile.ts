@@ -19,7 +19,10 @@ export const profile = {
     source: 'https://github.com/anastabiti/portfolio',
   },
 
-  // Optional. Leave empty to hide them. Anything set here is public once pushed.
-  email: '',
-  cv: '', // e.g. '/cv.pdf' for a file placed in public/
+  // Public on the site. Leave email empty to hide the email button.
+  email: 'anasbitoo@gmail.com',
+  cv: {
+    en: '/cv/Anas_Tabiti_CV_EN.pdf',
+    fr: '/cv/Anas_Tabiti_CV_FR.pdf',
+  },
 };

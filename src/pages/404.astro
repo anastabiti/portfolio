@@ -1,15 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import { ui } from '../i18n/ui';
+
+const en = ui.en.notFound;
+const fr = ui.fr.notFound;
 ---
 
 <Base title="Page not found · Anas Tabiti" noindex>
   <main id="main" class="notfound">
     <div class="container">
-      <p class="eyebrow"><b>404</b> Not found</p>
-      <h1>This page took a <span class="serif">wrong turn.</span></h1>
-      <p>The link may be broken, or the page may have moved.</p>
-      <a class="btn btn--primary btn--lg" href="/"><Icon name="arrow-right" /> Back to the homepage</a>
+      <p class="eyebrow"><b>404</b> Not found · <span lang="fr">Page introuvable</span></p>
+      <h1>{en.title}{' '}<span class="serif">{en.titleAccent}</span></h1>
+      <p>{en.text}</p>
+      <p lang="fr">{fr.text}</p>
+      <div class="notfound__actions">
+        <a class="btn btn--primary btn--lg" href="/"><Icon name="arrow-right" /> {en.home}</a>
+        <a class="btn btn--ghost btn--lg" href="/fr/" lang="fr">{fr.home}</a>
+      </div>
     </div>
   </main>
 </Base>
@@ -36,7 +44,15 @@ import Icon from '../components/Icon.astro';
     color: var(--text-2);
   }
 
-  .btn {
+  p:not(.eyebrow) + p {
+    margin-top: 0.4rem;
+    color: var(--text-3);
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
     margin-top: 2.25rem;
   }
 </style>

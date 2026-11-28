@@ -1,17 +1,21 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { experience } from '../data/experience';
+import { getExperience } from '../data/localized';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang].experience;
+const experience = getExperience(lang);
 ---
 
 <section id="experience" class="section" aria-labelledby="experience-title">
   <div class="container">
-    <SectionHead
-      index="02"
-      label="Experience"
-      id="experience-title"
-      lead="A six-month full-stack internship on a fleet management platform, and my own studio where I take Android apps from idea to store."
-    >
-      Real projects, <span class="serif">real users</span>
+    <SectionHead index="02" label={t.label} id="experience-title" lead={t.lead}>
+      {t.title}{' '}<span class="serif">{t.titleAccent}</span>
     </SectionHead>
 
     <ol class="roles">

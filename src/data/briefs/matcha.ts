@@ -1,4 +1,10 @@
 import type { ProjectBrief } from './index';
+import discover from '../../assets/briefs/matcha/discover.webp';
+import profile from '../../assets/briefs/matcha/profile.webp';
+import filters from '../../assets/briefs/matcha/filters.webp';
+import setup from '../../assets/briefs/matcha/setup.webp';
+import login from '../../assets/briefs/matcha/login.webp';
+import signup from '../../assets/briefs/matcha/signup.webp';
 
 export const matcha: ProjectBrief = {
   slug: 'matcha',
@@ -9,6 +15,14 @@ export const matcha: ProjectBrief = {
     { label: 'Team', value: '2 developers' },
     { label: 'Timeline', value: 'Jan — Feb 2025' },
     { label: 'Result', value: 'Passed with bonus · 98 h' },
+  ],
+  shots: [
+    { src: discover, alt: 'A suggested profile with distance, interests and a like button' },
+    { src: profile, alt: 'A user profile with photos, details, biography and interests' },
+    { src: filters, alt: 'Filters for age, fame rating, distance and common tags' },
+    { src: setup, alt: 'Profile setup: gender, biography, interests, photos and location' },
+    { src: login, alt: 'Login page with Discord, Google and 42 sign-in buttons' },
+    { src: signup, alt: 'Sign-up form' },
   ],
 
   overview: [
