@@ -34,13 +34,15 @@ export const featured: FeaturedProject[] = [
   },
   {
     name: 'matcha',
-    kind: 'Dating web app',
+    kind: 'Dating web app · pair project',
     description:
-      'A dating platform that suggests matches by distance, shared interests and fame rating, with real-time chat and notifications, email verification, JWT sessions and OAuth sign-in with Google, Discord and 42.',
-    stack: ['React', 'Express', 'Neo4j', 'Socket.io', 'JWT'],
+      'A dating platform that matches people by distance, shared interests and popularity, with real-time chat. I built accounts and OAuth sign-in, profiles and location, the chat and the notifications.',
+    stack: ['React', 'Express', 'Neo4j', 'Socket.io', 'JWT', 'OAuth'],
     hours: 98,
     year: '2025',
     bonus: true,
+    team: true,
+    brief: 'matcha',
     repo: 'https://github.com/anastabiti/Matcha-42',
   },
   {
