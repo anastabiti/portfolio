@@ -60,11 +60,12 @@ export const featured: FeaturedProject[] = [
     name: 'cloud-1',
     kind: 'Infrastructure as code',
     description:
-      'One command deploys a containerized WordPress site to AWS: Ansible creates the EC2 instance, installs Docker and starts Nginx with TLS, WordPress on PHP-FPM and MariaDB with persistent volumes.',
+      'Two Ansible playbooks deploy a containerized WordPress site to AWS: one creates the EC2 instance, the other installs Docker and starts Nginx with HTTPS, WordPress on PHP-FPM and MariaDB with persistent data.',
     stack: ['Ansible', 'AWS EC2', 'Docker Compose', 'Nginx', 'MariaDB'],
     hours: 100,
     year: '2025',
-    repo: 'https://github.com/anastabiti/Cloud-1',
+    team: true,
+    brief: 'cloud-1',
   },
   {
     name: 'Inception',
