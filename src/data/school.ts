@@ -78,12 +78,14 @@ export const featured: FeaturedProject[] = [
   },
   {
     name: 'ft_irc',
-    kind: 'Network server in C++98',
+    kind: 'Network server in C++98 · team of three',
     description:
-      'An IRC server that works with real IRC clients: non-blocking TCP sockets multiplexed with poll(), registration, channels, private messages and operator commands (KICK, INVITE, TOPIC, MODE).',
+      'An IRC server that real IRC clients can use: non-blocking sockets with poll(), channels with passwords, private messages and operator commands. I wrote the command layer and the bonus bot.',
     stack: ['C++98', 'TCP sockets', 'poll()', 'IRC protocol'],
     hours: 175,
     year: '2023',
+    team: true,
+    brief: 'ft_irc',
     repo: 'https://github.com/anastabiti/ft_irc',
   },
   {
