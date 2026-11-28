@@ -102,13 +102,15 @@ export const featured: FeaturedProject[] = [
   },
   {
     name: 'cub3D',
-    kind: 'Raycasting engine in C',
+    kind: 'Raycasting engine in C · team of two',
     description:
-      'A first-person maze explorer in the style of Wolfenstein 3D: DDA raycasting, textured walls, map parsing and validation, and smooth keyboard and mouse controls, all drawn pixel by pixel with MiniLibX.',
-    stack: ['C', 'Raycasting', 'MiniLibX', 'Linear algebra'],
+      'A first-person 3D maze in the style of Wolfenstein 3D, drawn pixel by pixel with MiniLibX. I wrote the raycasting engine: rays, grid intersections, textured walls and the frame loop.',
+    stack: ['C', 'Raycasting', 'MiniLibX', 'Trigonometry'],
     hours: 280,
     year: '2022',
     bonus: true,
+    team: true,
+    brief: 'cub3d',
   },
   {
     name: 'darkly · snow-crash · UnleashTheBox',

@@ -112,6 +112,26 @@ function setupGalleries() {
   });
 }
 
+function setupVideos() {
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+  if (!videos.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    videos.forEach((video) => (video.controls = true));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) video.play().catch(() => (video.controls = true));
+        else video.pause();
+      }
+    },
+    { threshold: 0.25 },
+  );
+  videos.forEach((video) => observer.observe(video));
+}
+
 function setupSpotlight() {
   if (!window.matchMedia('(hover: hover)').matches) return;
   document.querySelectorAll<HTMLElement>('[data-spotlight]').forEach((card) => {
@@ -127,4 +147,5 @@ setupTheme();
 setupNav();
 setupReveal();
 setupGalleries();
+setupVideos();
 setupSpotlight();
