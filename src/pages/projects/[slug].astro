@@ -428,6 +428,10 @@ const hasCode = Boolean(brief.code?.length || brief.codeNote);
     .parts {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .part:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
 
   @media (min-width: 1024px) {

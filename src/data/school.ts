@@ -92,11 +92,12 @@ export const featured: FeaturedProject[] = [
     name: 'minishell',
     kind: 'Unix shell in C · team of two',
     description:
-      'A bash-like shell: lexer and parser for quotes and variable expansion, pipes, redirections and heredocs, built-ins like cd, export and unset, exit codes, and Ctrl-C, Ctrl-D and Ctrl-\\ handled like in bash.',
+      'A bash-like shell in C, built with a partner who wrote the parser. I wrote the execution side: processes, pipes, redirections and heredocs, builtins, exit codes and signal handling.',
     stack: ['C', 'fork / execve', 'pipes', 'signals', 'readline'],
     hours: 210,
     year: '2022',
     team: true,
+    brief: 'minishell',
     repo: 'https://github.com/anastabiti/Minishell-atabiti-mkarim',
   },
   {

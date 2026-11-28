@@ -3,6 +3,7 @@ import { matcha } from './matcha';
 import { inceptionOfThings } from './inception-of-things';
 import { cloud1 } from './cloud-1';
 import { ftIrc } from './ft_irc';
+import { minishell } from './minishell';
 
 export interface ProjectBrief {
   /** Used in the URL: /projects/<slug>/ */
@@ -26,4 +27,4 @@ export interface ProjectBrief {
 }
 
 /** One file per project. The order here is the order of the previous / next links. */
-export const briefs: ProjectBrief[] = [ftTranscendence, matcha, inceptionOfThings, cloud1, ftIrc];
+export const briefs: ProjectBrief[] = [ftTranscendence, matcha, inceptionOfThings, cloud1, ftIrc, minishell];
