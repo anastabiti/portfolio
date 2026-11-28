@@ -14,19 +14,22 @@ export interface FeaturedProject {
   bonus?: boolean;
   team?: boolean;
   repo?: string;
+  /** Slug of a page in src/data/briefs, which makes the card open it. */
+  brief?: string;
   wide?: boolean;
 }
 
 export const featured: FeaturedProject[] = [
   {
     name: 'ft_transcendence',
-    kind: 'Full-stack web app · team project',
+    kind: 'Full-stack web app · team of five',
     description:
-      'A real-time multiplayer Pong website built as a team: live matches in the browser, chat with channels and direct messages, user profiles, friends and match history, and login through the 42 API with two-factor authentication.',
-    stack: ['TypeScript', 'WebSockets', 'PostgreSQL', 'OAuth 2.0', '2FA', 'Docker'],
+      'An online Pong platform with live matches, chat channels, direct messages, friends and profiles. I owned the NestJS backend for login with 42, two-factor authentication, real-time chat and notifications.',
+    stack: ['NestJS', 'Socket.io', 'PostgreSQL', 'TypeORM', 'OAuth 2.0', '2FA', 'Docker'],
     hours: 245,
     year: '2024',
     team: true,
+    brief: 'ft_transcendence',
     wide: true,
   },
   {

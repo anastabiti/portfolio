@@ -70,13 +70,25 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
       {
         featured.map((project, i) => (
           <article
-            class:list={['project card', { 'project--wide': project.wide }]}
+            class:list={['project card', { 'project--wide': project.wide, 'project--linked': project.brief }]}
             data-reveal
             data-spotlight
             style={`--delay: ${(i % 3) * 70}ms`}
           >
             <div class="project__top">
-              <h3 class="project__name">{project.name}</h3>
+              <h3 class="project__name">
+                {project.brief ? (
+                  <a
+                    class="project__link"
+                    href={`/projects/${project.brief}/`}
+                    style={`view-transition-name: project-${project.brief}`}
+                  >
+                    {project.name}
+                  </a>
+                ) : (
+                  project.name
+                )}
+              </h3>
               {project.bonus && (
                 <span class="badge">
                   <Icon name="star" size={11} /> Bonus
@@ -94,6 +106,11 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
               <span>{project.hours} h</span>
               <span>{project.year}</span>
               {project.team && <span>Team</span>}
+              {project.brief && (
+                <span class="project__more">
+                  Read the brief <Icon name="arrow-right" size={14} />
+                </span>
+              )}
               {project.repo && (
                 <a href={project.repo} target="_blank" rel="noopener">
                   <Icon name="code" size={15} /> Code
@@ -306,6 +323,43 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
     border-color: var(--line-2);
   }
 
+  .project__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .project__link:focus-visible {
+    outline: none;
+  }
+
+  .project--linked:has(.project__link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .project--linked:hover {
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--line-2));
+  }
+
+  .project__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-left: auto;
+    color: var(--accent-text);
+  }
+
+  .project__more :global(.icon) {
+    transition: transform 0.4s var(--ease);
+  }
+
+  .project--linked:hover .project__more :global(.icon) {
+    transform: translateX(3px);
+  }
+
   .project:hover::before {
     opacity: 1;
   }
@@ -354,6 +408,7 @@ const levelPercent = Math.round((school.level / school.maxLevel) * 100);
 
   .project__foot a {
     position: relative;
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;

@@ -3,17 +3,17 @@ import Icon from './Icon.astro';
 import { profile } from '../data/profile';
 
 const links = [
-  { href: '#apps', label: 'Apps' },
-  { href: '#experience', label: 'Experience' },
-  { href: '#school', label: '42 Projects' },
-  { href: '#education', label: 'Education' },
-  { href: '#skills', label: 'Skills' },
+  { href: '/#apps', label: 'Apps' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#school', label: '42 Projects' },
+  { href: '/#education', label: 'Education' },
+  { href: '/#skills', label: 'Skills' },
 ];
 ---
 
 <header class="nav" data-nav>
   <div class="nav__bar">
-    <a class="nav__brand" href="#top" aria-label={`${profile.name}, back to top`}>
+    <a class="nav__brand" href="/#top" aria-label={`${profile.name}, back to top`}>
       <svg class="nav__mark" viewBox="0 0 32 32" aria-hidden="true">
         <rect width="32" height="32" rx="9"></rect>
         <path d="M7 23 11.5 9 16 23M8.6 18.5h5.8M17.5 9h8M21.5 9v14"></path>
@@ -30,7 +30,7 @@ const links = [
         <Icon name="sun" class="theme-sun" />
         <Icon name="moon" class="theme-moon" />
       </button>
-      <a class="btn btn--primary btn--sm nav__cta" href="#contact">Contact</a>
+      <a class="btn btn--primary btn--sm nav__cta" href="/#contact">Contact</a>
       <button
         class="icon-btn nav__toggle"
         type="button"
@@ -47,7 +47,7 @@ const links = [
 
   <nav class="nav__menu" id="nav-menu" data-menu aria-label="Sections" hidden>
     {links.map((link) => <a href={link.href}>{link.label}</a>)}
-    <a href="#contact">Contact</a>
+    <a href="/#contact">Contact</a>
   </nav>
 </header>
 

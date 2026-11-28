@@ -49,7 +49,7 @@ function setupNav() {
   });
 
   // Highlight the link of the section currently in view.
-  const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+  const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href*="#"]')];
   const spy = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {

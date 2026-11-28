@@ -65,6 +65,12 @@ html {
   background: var(--bg);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 html:has(dialog[open]) {
   overflow: hidden;
 }
