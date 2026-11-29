@@ -48,6 +48,7 @@ export const ui = {
     },
     hero: {
       label: 'Introduction',
+      photoAlt: 'Portrait of Anas Tabiti',
       role: 'Backend & mobile developer,',
       roleAccent: 'student at 42 Paris.',
       lead: 'I build APIs, web apps and cross-platform apps, and I take them all the way to production. My own apps are live on Google Play and the Microsoft Store, and my 42 projects range from a Unix shell in C to a Kubernetes GitOps pipeline.',
@@ -187,6 +188,7 @@ export const ui = {
     },
     hero: {
       label: 'Présentation',
+      photoAlt: 'Portrait d’Anas Tabiti',
       role: 'Développeur backend & mobile,',
       roleAccent: 'étudiant à 42 Paris.',
       lead: 'Je développe des API, des applis web et des applis multiplateformes, et je les mène jusqu’en production. Mes applis sont publiées sur Google Play et le Microsoft Store, et mes projets 42 vont d’un shell Unix en C à un pipeline GitOps sur Kubernetes.',
